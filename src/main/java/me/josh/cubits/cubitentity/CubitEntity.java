@@ -3,11 +3,13 @@ package me.josh.cubits.cubitentity;
 import me.josh.cubits.Main;
 import me.josh.cubits.cubitdata.Cubit;
 import me.josh.cubits.playerdata.PlayerProfile;
+import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.ArmorStand;
+import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
 import org.bukkit.persistence.PersistentDataType;
@@ -16,12 +18,17 @@ public class CubitEntity {
     private Cubit cubit;
     private ArmorStand armorStand;
     private Wolf wolf;
+    /** Small clickable box at the Cubit's head, used for petting/feeding/summary. */
+    private Interaction interaction;
+
+    private static final float INTERACTION_SIZE = 0.6F;
 
     public CubitEntity() {
     }
 
     public void EquipCubit(Main plugin, Player player, Cubit cubit) {
-        EquipCubit(plugin, player, cubit, CubitEntityPositioning.getBehindPlayer(player));
+        EquipCubit(plugin, player, cubit,
+                CubitEntityPositioning.findSafeSpotBehind(player, CubitEntityPositioning.FOLLOW_DISTANCE));
     }
 
     public void EquipCubit(Main plugin, Player player, Cubit cubit, Location spawnLocation) {
@@ -38,7 +45,7 @@ public class CubitEntity {
         }
 
         Location location = spawnLocation == null
-                ? CubitEntityPositioning.getBehindPlayer(player)
+                ? CubitEntityPositioning.findSafeSpotBehind(player, CubitEntityPositioning.FOLLOW_DISTANCE)
                 : spawnLocation.clone();
 
         location.setWorld(player.getWorld());
@@ -53,7 +60,14 @@ public class CubitEntity {
         wolf.setInvulnerable(true);
         wolf.setSilent(true);
         wolf.setPersistent(false);
+        /*
+         * The wolf is only the Cubit's "legs" (pathfinding). It is invisible anyway, so hide it
+         * from every client: players are no longer pushed by it, and their clicks go straight
+         * through it to the blocks behind.
+         */
+        wolf.setVisibleByDefault(false);
         makeWolfPassive();
+        installFollowAi(plugin, player);
 
         wolf.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
 
@@ -62,8 +76,17 @@ public class CubitEntity {
         armorStand.setVisible(false);
         armorStand.setInvulnerable(true);
         armorStand.setPersistent(false);
+        // Marker = no hitbox: it can't block block placement or catch the player's clicks.
+        armorStand.setMarker(true);
 
         armorStand.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
+
+        interaction = player.getWorld().spawn(getInteractionLocation(getArmorStandLocation(location)), Interaction.class);
+        interaction.setInteractionWidth(INTERACTION_SIZE);
+        interaction.setInteractionHeight(INTERACTION_SIZE);
+        interaction.setResponsive(true);
+        interaction.setPersistent(false);
+        interaction.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
 
         applyCubitScale();
         SetCubitHead();
@@ -80,13 +103,31 @@ public class CubitEntity {
         wolf.setCollidable(false);
     }
 
+    /**
+     * Swap all vanilla wolf behaviour (follow-owner with its "teleport next to owner",
+     * wandering, begging, attacking) for CubitFollowGoal, which stays behind the player.
+     */
+    private void installFollowAi(Main plugin, Player player) {
+        if (wolf == null) {
+            return;
+        }
+
+        try {
+            Bukkit.getMobGoals().removeAllGoals(wolf);
+            Bukkit.getMobGoals().addGoal(wolf, 1, new CubitFollowGoal(plugin, wolf, player.getUniqueId()));
+        } catch (Throwable t) {
+            // Non-Paper server or changed API: keep vanilla follow AI rather than a frozen Cubit.
+            plugin.getLogger().warning("Could not install Cubit follow AI, using vanilla wolf AI: " + t);
+        }
+    }
+
 
     public void teleportBehind(Player player) {
         if (player == null || wolf == null || wolf.isDead()) {
             return;
         }
 
-        teleportTo(CubitEntityPositioning.getBehindPlayer(player));
+        teleportTo(CubitEntityPositioning.findSafeSpotBehind(player, CubitEntityPositioning.FOLLOW_DISTANCE));
     }
 
     public void teleportTo(Location location) {
@@ -98,6 +139,48 @@ public class CubitEntity {
 
         if (armorStand != null && !armorStand.isDead()) {
             armorStand.teleport(getArmorStandLocation(location));
+        }
+
+        moveInteraction(location);
+    }
+
+    /** Keep the clickable head box on the Cubit. Called from teleports and the Animator. */
+    public void moveInteraction(Location wolfLocation) {
+        if (interaction != null && !interaction.isDead() && wolfLocation != null) {
+            interaction.teleport(getInteractionLocation(getArmorStandLocation(wolfLocation)));
+        }
+    }
+
+    /** Same as moveInteraction, but from the armor stand position (keeps the idle bob in sync). */
+    public void moveInteractionToArmorStand(Location armorStandLocation) {
+        if (interaction != null && !interaction.isDead() && armorStandLocation != null) {
+            interaction.teleport(getInteractionLocation(armorStandLocation));
+        }
+    }
+
+    private double getScale() {
+        return cubit == null ? 1.0D : Math.max(1, cubit.getSize());
+    }
+
+    /**
+     * The head (helmet) of a standing armor stand sits roughly 1.45 to 2.0 blocks above its
+     * feet, times its scale. The interaction box starts at its bottom-centre.
+     */
+    private Location getInteractionLocation(Location armorStandLocation) {
+        double scale = getScale();
+        return armorStandLocation.clone().add(0.0D, 1.45D * scale - 0.05D * scale, 0.0D);
+    }
+
+    /** Hide/show the clickable head box for the owner (hidden while they build). */
+    public void setClickableFor(Main plugin, Player player, boolean clickable) {
+        if (interaction == null || interaction.isDead() || player == null) {
+            return;
+        }
+
+        if (clickable) {
+            player.showEntity(plugin, interaction);
+        } else {
+            player.hideEntity(plugin, interaction);
         }
     }
 
@@ -132,6 +215,11 @@ public class CubitEntity {
             scaleAttribute.setBaseValue(2.0D);
         } else if (cubit.getSize() == 3) {
             scaleAttribute.setBaseValue(3.0D);
+        }
+
+        if (interaction != null && cubit.getSize() > 1) {
+            interaction.setInteractionWidth(INTERACTION_SIZE * cubit.getSize());
+            interaction.setInteractionHeight(INTERACTION_SIZE * cubit.getSize());
         }
     }
 
@@ -170,6 +258,11 @@ public class CubitEntity {
             armorStand.remove();
             armorStand = null;
         }
+
+        if (interaction != null) {
+            interaction.remove();
+            interaction = null;
+        }
     }
 
     public boolean isActive() {
@@ -190,5 +283,9 @@ public class CubitEntity {
 
     public Wolf getWolf() {
         return wolf;
+    }
+
+    public Interaction getInteraction() {
+        return interaction;
     }
 }

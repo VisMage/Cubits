@@ -12,11 +12,14 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.Interaction;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerInteractAtEntityEvent;
+import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
 
 public class RightClickCubitListener implements Listener {
@@ -26,11 +29,24 @@ public class RightClickCubitListener implements Listener {
         this.plugin = plugin;
     }
 
+    /*
+     * The Cubit is clicked through its Interaction box (the wolf is hidden and the armor
+     * stand is a hitbox-less marker). PlayerInteractEntityEvent covers it; the extra
+     * "AtEntity" variant and the off-hand duplicate are ignored so one click = one pet.
+     */
     @EventHandler
-    public void onRightClickCubit(PlayerInteractAtEntityEvent event) {
+    public void onRightClickCubit(PlayerInteractEntityEvent event) {
+        if (event instanceof PlayerInteractAtEntityEvent) {
+            return;
+        }
+
+        if (event.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+
         Entity clicked = event.getRightClicked();
 
-        if (!(clicked instanceof Wolf) && !(clicked instanceof ArmorStand)) {
+        if (!(clicked instanceof Wolf) && !(clicked instanceof ArmorStand) && !(clicked instanceof Interaction)) {
             return;
         }
 
@@ -65,7 +81,10 @@ public class RightClickCubitListener implements Listener {
         boolean clickedArmorStand = activeCubitEntity.getArmorStand() != null
                 && clicked.equals(activeCubitEntity.getArmorStand());
 
-        if (!clickedWolf && !clickedArmorStand) {
+        boolean clickedInteraction = activeCubitEntity.getInteraction() != null
+                && clicked.equals(activeCubitEntity.getInteraction());
+
+        if (!clickedWolf && !clickedArmorStand && !clickedInteraction) {
             return;
         }
 

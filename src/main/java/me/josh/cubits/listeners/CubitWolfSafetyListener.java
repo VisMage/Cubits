@@ -1,5 +1,8 @@
 package me.josh.cubits.listeners;
 
+import me.josh.cubits.cubitentity.CubitEntityPositioning;
+import org.bukkit.entity.Player;
+import org.bukkit.event.entity.EntityTeleportEvent;
 import me.josh.cubits.Main;
 import org.bukkit.NamespacedKey;
 import org.bukkit.entity.Entity;
@@ -63,6 +66,28 @@ public class CubitWolfSafetyListener implements Listener {
 
         wolf.setTarget(null);
         wolf.setSitting(false);
+    }
+
+    /**
+     * Vanilla tamed wolves teleport to a random spot around their owner, often right in front
+     * of them. Cubit wolves use CubitFollowGoal instead; if a vanilla teleport still happens
+     * (e.g. the custom AI could not be installed), redirect it to a spot behind the owner.
+     */
+    @EventHandler(ignoreCancelled = true)
+    public void onCubitWolfTeleport(EntityTeleportEvent event) {
+        if (!(event.getEntity() instanceof Wolf wolf) || !isCubitEntity(wolf)) {
+            return;
+        }
+
+        if (!(wolf.getOwner() instanceof Player owner) || !owner.isOnline()) {
+            return;
+        }
+
+        if (event.getTo() == null || !owner.getWorld().equals(event.getTo().getWorld())) {
+            return;
+        }
+
+        event.setTo(CubitEntityPositioning.findSafeSpotBehind(owner, CubitEntityPositioning.FOLLOW_DISTANCE));
     }
 
     private boolean isCubitEntity(Entity entity) {

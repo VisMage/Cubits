@@ -106,6 +106,7 @@ public class GameManager {
         registerListener(new CancelCubitGrieve(plugin));
         registerListener(new TeleportOnWorldSwitch(plugin));
         registerListener(new CubitWolfSafetyListener(plugin));
+        registerListener(new CubitBuildListener(plugin));
         registerListener(new JoinLeaveListener(plugin));
         registerListener(new ChunkUnloadListener(plugin));
         registerListener(new RightClickCubitListener(plugin));

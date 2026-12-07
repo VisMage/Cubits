@@ -59,6 +59,7 @@ public class Animator {
             }
 
             animateArmorStand(armorStand, wolf, bobOffset);
+            cubitEntity.moveInteractionToArmorStand(armorStand.getLocation());
             spawnAmbientParticles(player, cubitEntity, cubit);
             keepWolfPassive(wolf);
         }

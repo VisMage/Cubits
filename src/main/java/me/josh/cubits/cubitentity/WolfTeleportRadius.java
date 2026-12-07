@@ -68,12 +68,15 @@ public class WolfTeleportRadius extends BukkitRunnable {
             boolean tooFar = false;
 
             if (!differentWorld) {
-                tooFar = wolf.getLocation().distanceSquared(player.getLocation()) > 400.0D;
+                // 12 blocks: the same range vanilla wolves teleport at (that vanilla teleport is now
+                // disabled because it often put the Cubit right in front of the player).
+                tooFar = wolf.getLocation().distanceSquared(player.getLocation()) > 144.0D;
             }
 
             if (!differentWorld && !tooFar) {
                 wolf.setTarget(null);
                 wolf.setSitting(false);
+                activeCubitEntity.setClickableFor(plugin, player, !CubitBuildPause.isPaused(player.getUniqueId()));
                 continue;
             }
 

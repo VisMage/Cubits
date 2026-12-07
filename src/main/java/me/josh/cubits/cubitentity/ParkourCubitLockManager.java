@@ -135,7 +135,7 @@ public final class ParkourCubitLockManager {
         if (wolf != null && !wolf.isDead()) {
             wolf.setAI(true);
             wolf.setGravity(true);
-            wolf.setCollidable(true);
+            wolf.setCollidable(false); // Cubits never collide with players
             wolf.setTarget(null);
             wolf.teleport(player.getLocation());
         }

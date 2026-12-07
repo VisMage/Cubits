@@ -46,7 +46,8 @@ class SaveCompatibilityTest {
     @Test
     void oldSaveLoadsWithEveryValueIntact() throws Exception {
         Object loaded = SaveDump.read(resource(FIXTURE));
-        String expected = new String(resource(FIXTURE_DUMP), StandardCharsets.UTF_8);
+        // Normalise line endings: git (core.autocrlf) may check the dump out with CRLF.
+        String expected = new String(resource(FIXTURE_DUMP), StandardCharsets.UTF_8).replace("\r\n", "\n");
 
         // The expected dump was produced by the OLD plugin build reading this same file.
         assertEquals(expected, SaveDump.dump(loaded));

@@ -27,8 +27,8 @@
         <dependency>
             <groupId>io.papermc.paper</groupId>
             <artifactId>paper-api</artifactId>
-            <!-- Paper 26.x versions look like 26.3.build.N-stable. -->
-            <version>[26.3.build,)</version>
+            <!-- Pinned to a 26.3 stable build; an open range resolves to newer (e.g. 26.4 rc) builds. -->
+            <version>26.3.build.273-stable</version>
             <scope>provided</scope>
         </dependency>
 

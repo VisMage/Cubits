@@ -34,7 +34,6 @@ public class Main extends JavaPlugin {
     @Override
     public void onEnable() {
         instance = this;
-        treasureTrackingManager = new TreasureTrackingManager(this);
         gameManager = new GameManager(this);
 
         if (!gameManager.init()) {
@@ -75,6 +74,10 @@ public class Main extends JavaPlugin {
 
         if (gameManager != null) {
             gameManager.saveGameData();
+        }
+
+        if (treasureTrackingManager != null) {
+            treasureTrackingManager.shutdown();
         }
 
         // Disable Message

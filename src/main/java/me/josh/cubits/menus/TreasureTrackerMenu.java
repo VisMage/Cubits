@@ -83,7 +83,7 @@ public class TreasureTrackerMenu extends CubitGui {
 
         if(plugin.getTreasureTrackingManager().hasActiveTreasure(p)) {
             lore1 = "Treasure Task Active!";
-            lore2 = "Hint: " + plugin.getTreasureTrackingManager().getCurrentTreasureHint(p);
+            lore2 = "Hint: " + plugin.getTreasureTrackingManager().getCurrentTreasureHint(p).orElse("???");
             lore3 = "Click to get new compass";
             skinItems_meta.setLore(Arrays.asList(ChatColor.LIGHT_PURPLE + lore1, ChatColor.WHITE + lore2,  ChatColor.WHITE + lore3));
         }else{

@@ -53,6 +53,9 @@ public class GameManager {
 
     private boolean shouldSaveGameData;
 
+    /** 5 minutes at 20 ticks per second. */
+    private static final long AUTOSAVE_INTERVAL_TICKS = 20L * 60L * 5L;
+
     public GameManager(Main plugin) {
         this.plugin = plugin;
         this.shouldSaveGameData = true;
@@ -214,6 +217,13 @@ public class GameManager {
             playerProfileManager.repairProfiles();
             globalCubitStatistic.repair();
 
+            /*
+             * Keep a copy of the exact file we just loaded, before this run of the
+             * plugin ever overwrites it. If anything goes wrong later, the previous
+             * good save is always in plugins/Cubits/backups.
+             */
+            createTimestampedBackup("startup");
+
             cubitListener = new InitializePlayersListener(plugin);
             shouldSaveGameData = true;
 
@@ -241,6 +251,18 @@ public class GameManager {
         new CubitIdleEmoteTask(plugin).runTaskTimer(plugin, 100L, 100L);
 
         HourlyShopStockRefreshTask.schedule(plugin);
+
+        /*
+         * Autosave. Previously the save was only written on a clean shutdown, so a
+         * crash lost everything since the last restart. Uses the same safe
+         * write-to-temp-then-rename path as the shutdown save.
+         */
+        Bukkit.getScheduler().runTaskTimer(
+                plugin,
+                this::saveGameData,
+                AUTOSAVE_INTERVAL_TICKS,
+                AUTOSAVE_INTERVAL_TICKS
+        );
     }
 
     private boolean hasSaveFile() {

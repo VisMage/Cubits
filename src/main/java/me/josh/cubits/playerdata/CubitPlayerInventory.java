@@ -6,12 +6,21 @@ import me.josh.cubits.items.ItemType;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class CubitPlayerInventory implements Serializable {
     private static final long serialVersionUID = 2;
 
     private List<CubitItemStack> inventory;
+
+    /*
+     * SAVE SAFETY: stacks whose item identifier is no longer known are parked here
+     * instead of being deleted. This field is new; saves written before it existed
+     * load with it as null, which sanitize() turns into an empty list. Older plugin
+     * builds that read a newer save simply ignore this field.
+     */
+    private List<CubitItemStack> unresolvedItems;
 
     public CubitPlayerInventory() {
         this.inventory = new ArrayList<>();
@@ -20,14 +29,71 @@ public class CubitPlayerInventory implements Serializable {
     public void sanitize() {
         if (inventory == null) {
             inventory = new ArrayList<>();
-            return;
+        } else if (inventory.getClass() != ArrayList.class) {
+            inventory = new ArrayList<>(inventory);
         }
 
-        inventory.removeIf(stack ->
-                stack == null
-                        || stack.getItemBase() == null
-                        || stack.getAmount() <= 0
-        );
+        if (unresolvedItems == null) {
+            unresolvedItems = new ArrayList<>();
+        }
+
+        List<CubitItemStack> resolvedAgain = new ArrayList<>();
+
+        // Items that were unknown when loaded but exist again (e.g. the item was re-added).
+        unresolvedItems.removeIf(stack -> {
+            if (stack == null) {
+                return true;
+            }
+
+            if (stack.getItemBase() != null) {
+                resolvedAgain.add(stack);
+                return true;
+            }
+
+            return !stack.isUnresolved();
+        });
+
+        // Move unknown items out of the live inventory instead of deleting them.
+        inventory.removeIf(stack -> {
+            if (stack != null && stack.isUnresolved()) {
+                unresolvedItems.add(stack);
+                return true;
+            }
+
+            return stack == null
+                    || stack.getItemBase() == null
+                    || stack.getAmount() <= 0;
+        });
+
+        for (CubitItemStack stack : resolvedAgain) {
+            if (stack.getAmount() > 0) {
+                mergeIntoInventory(stack.getItemBase(), stack.getAmount());
+            }
+        }
+    }
+
+    private void mergeIntoInventory(ItemBase itemBase, int amount) {
+        String identifier = itemBase.getIdentifier();
+
+        for (CubitItemStack stack : inventory) {
+            ItemBase stackItem = stack.getItemBase();
+
+            if (stackItem != null && identifier != null && identifier.equals(stackItem.getIdentifier())) {
+                long merged = (long) stack.getAmount() + amount;
+                stack.setAmount(merged > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) merged);
+                return;
+            }
+        }
+
+        inventory.add(new CubitItemStack(itemBase, amount));
+    }
+
+    /**
+     * Stacks from the save file whose item no longer exists. Kept so they are never lost.
+     */
+    public List<CubitItemStack> getUnresolvedItems() {
+        sanitize();
+        return Collections.unmodifiableList(unresolvedItems);
     }
 
     public void addItem(ItemBase itemBase, int amount) {

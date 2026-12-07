@@ -74,6 +74,16 @@ public class PlayerProfile implements Serializable {
 
         this.uuid = player.getUniqueId();
         username = player.getName();
+        /*
+         * SAVE COMPATIBILITY - DO NOT CHANGE THESE THREE "new ArrayList<..>() {}" LINES.
+         * Each "{}" makes an anonymous class (PlayerProfile$1, $2, $3), and existing
+         * SavedData files contain objects of exactly those classes. Removing them,
+         * reordering them, or adding another anonymous class ("new X() { ... }") above
+         * them in this file renames/changes those classes and old saves stop loading.
+         * ensureDefaults() converts them to plain ArrayLists, so new saves no longer
+         * depend on them; the classes only need to exist to read older saves.
+         * Guarded by LegacySaveClassesTest.
+         */
         cubits = new ArrayList<Cubit>() {};
         lastEquippedCubit = null;
         activeCubitEntity = new CubitEntity();
@@ -482,7 +492,24 @@ public class PlayerProfile implements Serializable {
 
     private static EntityType readEntityType(ObjectInputStream ois) throws IOException {
         String name = ois.readUTF();
-        return name == null || name.isBlank() ? null : EntityType.valueOf(name);
+
+        if (name == null || name.isBlank()) {
+            return null;
+        }
+
+        /*
+         * SAVE SAFETY: Minecraft updates sometimes rename entity types. valueOf() would
+         * throw and stop the ENTIRE save from loading, so treat an unknown name as
+         * "no value" (these are quest/achievement targets that get re-rolled).
+         */
+        try {
+            return EntityType.valueOf(name);
+        } catch (IllegalArgumentException e) {
+            java.util.logging.Logger.getLogger("Cubits").warning(
+                    "Saved entity type '" + name + "' no longer exists in this Minecraft version. Ignoring it."
+            );
+            return null;
+        }
     }
 
     private static ItemBase readItemBase(ObjectInputStream ois) throws IOException {
@@ -531,6 +558,16 @@ public class PlayerProfile implements Serializable {
         if (cubits == null) {
             cubits = new ArrayList<>();
         }
+
+        /*
+         * Convert the legacy anonymous list classes (and any other list type) into
+         * plain ArrayLists so that new saves only contain standard JDK classes.
+         * Same elements, same order, same Cubit objects.
+         */
+        cubits = asPlainArrayList(cubits);
+        shinyCharms = asPlainArrayList(shinyCharms);
+        equippedEnchantIdentifiers = asPlainArrayList(equippedEnchantIdentifiers);
+        squadCubitUuids = asPlainArrayList(squadCubitUuids);
 
         cubits.removeIf(Objects::isNull);
 
@@ -608,6 +645,14 @@ public class PlayerProfile implements Serializable {
         ensureEnchantData();
         ensureSquadData();
 
+    }
+
+    private static <T> List<T> asPlainArrayList(List<T> list) {
+        if (list == null || list.getClass() == ArrayList.class) {
+            return list;
+        }
+
+        return new ArrayList<>(list);
     }
 
     public String getEquippedFishingBaitIdentifier() {

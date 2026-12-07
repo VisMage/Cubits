@@ -45,7 +45,7 @@ public class CubitEntity {
 
         NamespacedKey cubitUuidKey = new NamespacedKey(plugin, "cubitUUID");
 
-        wolf = player.getWorld().spawn(spawnLocation, Wolf.class);
+        wolf = player.getWorld().spawn(location, Wolf.class);
         wolf.setOwner(player);
         wolf.setMaxHealth(1000.0D);
         wolf.setHealth(1000.0D);
@@ -57,7 +57,7 @@ public class CubitEntity {
 
         wolf.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
 
-        armorStand = player.getWorld().spawn(getArmorStandLocation(spawnLocation), ArmorStand.class);
+        armorStand = player.getWorld().spawn(getArmorStandLocation(location), ArmorStand.class);
         armorStand.setGravity(false);
         armorStand.setVisible(false);
         armorStand.setInvulnerable(true);

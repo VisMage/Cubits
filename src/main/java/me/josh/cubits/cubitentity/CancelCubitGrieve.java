@@ -24,7 +24,8 @@ public class CancelCubitGrieve implements Listener {
 
         NamespacedKey key = new NamespacedKey(plugin, "cubitUUID");
 
-        if (e.getEntity() instanceof Wolf || e.getEntity().getPersistentDataContainer().has(key, PersistentDataType.STRING)) {
+        // Only Cubit entities (tagged with cubitUUID). Previously this matched every wolf on the server.
+        if (e.getEntity().getPersistentDataContainer().has(key, PersistentDataType.STRING)) {
             e.setCancelled(true);
         }
 

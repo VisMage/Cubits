@@ -37,6 +37,12 @@ public class Cubit implements Serializable {
     private UUID originalOwnerUUID;
     private String originalOwnerName;
     private transient ItemBase heldItem;
+    /*
+     * SAVE SAFETY: held item identifier from the save that no longer matches a known
+     * held item. Written back unchanged so the held item is not lost. transient, so
+     * the save layout is unchanged.
+     */
+    private transient String unresolvedHeldItemIdentifier;
     private int size;
 
 
@@ -119,7 +125,7 @@ public class Cubit implements Serializable {
         oos.writeUTF(cubitBase == null ? "" : cubitBase.getName());
 
         if (heldItem == null || heldItem == ItemBase.NONE) {
-            oos.writeUTF("");
+            oos.writeUTF(unresolvedHeldItemIdentifier == null ? "" : unresolvedHeldItemIdentifier);
         } else {
             oos.writeUTF(heldItem.getIdentifier());
         }
@@ -133,7 +139,13 @@ public class Cubit implements Serializable {
         cubitBase = CubitDatabase.getCubitBase(cubitBaseName);
 
         if (cubitBase == null) {
-            throw new InvalidObjectException("Unknown CubitBase in save: " + cubitBaseName);
+            /*
+             * Throwing here stops the whole save from loading. GameManager then disables
+             * saving, so the file on disk is never overwritten. Never rename a CubitBase
+             * name without adding the old name as an alias in CubitDatabase.getCubitBase.
+             */
+            throw new InvalidObjectException("Unknown CubitBase in save: '" + cubitBaseName
+                    + "' (cubit " + uuid + "). Was a Cubit renamed or removed?");
         }
 
         heldItem = ItemBase.NONE;
@@ -148,6 +160,12 @@ public class Cubit implements Serializable {
 
                 if (loadedHeldItem != null) {
                     heldItem = loadedHeldItem;
+                } else {
+                    unresolvedHeldItemIdentifier = heldItemIdentifier;
+                    java.util.logging.Logger.getLogger("Cubits").warning(
+                            "Cubit " + uuid + " holds unknown item '" + heldItemIdentifier
+                                    + "'. Keeping it in the save untouched."
+                    );
                 }
             }
         } catch (EOFException ignored) {
@@ -446,6 +464,12 @@ public class Cubit implements Serializable {
 
     public void setHeldItem(ItemBase heldItem) {
         this.heldItem = heldItem;
+        // The player chose a new held item (or removed it), so forget the unknown one.
+        this.unresolvedHeldItemIdentifier = null;
+    }
+
+    public String getUnresolvedHeldItemIdentifier() {
+        return unresolvedHeldItemIdentifier;
     }
 
     public Map<CubitRibbon, Boolean> getRibbons() {

@@ -1,0 +1,3 @@
+# Save fixtures are binary Java serialization: never convert line endings.
+*.SavedData binary
+*.bak binary

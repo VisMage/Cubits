@@ -5,9 +5,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
 import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.UUID;
+import java.util.*;
 
 public class PlayerProfileManager implements Serializable {
     private static final long serialVersionUID = 7;
@@ -21,13 +19,17 @@ public class PlayerProfileManager implements Serializable {
     }
 
     public void addPlayerProfile(UUID uuid, Player player) {
-        for(int i = 0; i < playerProfiles.size(); i++) {
-            if(uuid == playerProfiles.get(i).getUuid())
-                return;
+        if (playerProfiles == null) {
+            playerProfiles = new ArrayList<>();
         }
 
-        PlayerProfile playerProfile = new PlayerProfile(player);
-        playerProfiles.add(playerProfile);
+        for (PlayerProfile profile : playerProfiles) {
+            if (profile != null && uuid.equals(profile.getUuid())) {
+                return;
+            }
+        }
+
+        playerProfiles.add(new PlayerProfile(player));
     }
 
     public PlayerProfile getProfileOf(Player player){
@@ -58,6 +60,25 @@ public class PlayerProfileManager implements Serializable {
 
     }
 
+    public void repairProfiles() {
+        if (playerProfiles == null) {
+            playerProfiles = new ArrayList<>();
+            return;
+        }
+
+        Map<UUID, PlayerProfile> byUuid = new LinkedHashMap<>();
+
+        for (PlayerProfile profile : playerProfiles) {
+            if (profile == null || profile.getUuid() == null) {
+                continue;
+            }
+
+            profile.ensureDefaults();
+            byUuid.putIfAbsent(profile.getUuid(), profile);
+        }
+
+        playerProfiles = new ArrayList<>(byUuid.values());
+    }
 
     public List<PlayerProfile> getPlayerProfiles() {
         return playerProfiles;

@@ -174,7 +174,7 @@ public class CubitBase {
 
 
     public static final CubitBase CRABBY_PANCAKE = new CubitBase("Pancake Crabby", "Scuttle-scuttle!","http://textures.minecraft.net/texture/7d6aec2541f1ee0457e6ffec00104d0690920b4a9546783a305efbd8ac39d01a",
-            "???", "---", new HashMap<>(){{
+            "Cubit Island Tour Parkour Course 1/100", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -202,6 +202,21 @@ public class CubitBase {
     }}, Rarity.COMMON);
     public static final CubitBase GOOBER_HONEY = new CubitBase("Honey Goober", "Ooey and Gooey!","http://textures.minecraft.net/texture/9c5a2d9ca55bb123caf1c957e09b9f886d799d2a3c48bf6245f4ef85f36ffe20",
             "???", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase GOOBER_GRACEFUL = new CubitBase("Graceful Goober", "Aye aye captain!","http://textures.minecraft.net/texture/e4f55dac04f6978d0c9eda75ccb5fb6082c6cb677327ff22cff35fd0b4ebc37b",
+            "Rooftop Run Parkour Course 1/100", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase GOOBER_CAPTAIN = new CubitBase("Captain Goober", "Aye aye captain!","http://textures.minecraft.net/texture/e4f55dac04f6978d0c9eda75ccb5fb6082c6cb677327ff22cff35fd0b4ebc37b",
+            "???", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase GOOBER_PARTY = new CubitBase("Party Goober", "It's finally out! Woohoo!","http://textures.minecraft.net/texture/fe7294e330872de8c87085f94b58c0b8a42ed2c59cdbc6efdc526c5b58cff7b",
+            "Many activities during the Cubits anniversary event 1/300", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -383,7 +398,7 @@ public class CubitBase {
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase CUBEE_SPIDER = new CubitBase("Spider Cubee", "Oh dear god they can fly now!","http://textures.minecraft.net/texture/a2d60c4f2adb78bb77c7e99cc553f517da7af4688271010cfec5583624e1a0a9",
-            "Kill a Phantom 1/2000", "---", new HashMap<>(){{
+            "Kill a Spider 1/2000", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -407,7 +422,7 @@ public class CubitBase {
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase PUFFSTOOL_COBALT = new CubitBase("Cobalt Puffstool", "Friendly mushroom!","http://textures.minecraft.net/texture/3052520ee99b6fcdbe70ed1f7cfbc3fb7175f04a2ceb007c9b11d8d727bca044",
-            "Chop Crimson Stem in Crimson Forest 1/3000", "---", new HashMap<>(){{
+            "Chop Warped Stem in Warped Forest 1/3000", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -483,19 +498,29 @@ public class CubitBase {
 
 
     public static final CubitBase MIMIC_CHEST = new CubitBase("Chest Mimic", "He's got the goods!","http://textures.minecraft.net/texture/2ac2895fdbb8f698d7aac408ca647f7b5c16f3ca19669f4254e3a9221b6b30",
-            "Breeding Bees during Christmas event 1/500", "---", new HashMap<>(){{
+            "Obtained from Treasure Tracking", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase MIMIC_CHEST_COPPER = new CubitBase("Copper Chest Mimic", "Little loot goblin!","http://textures.minecraft.net/texture/2ac2895fdbb8f698d7aac408ca647f7b5c16f3ca19669f4254e3a9221b6b30",
+            "Loot a Trial Chamber Vault 1/100", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase MIMIC_CHEST_COPPER_WEATHERED = new CubitBase("Weathered Chest Mimic", "The keeper of ancient treasure!","http://textures.minecraft.net/texture/2ac2895fdbb8f698d7aac408ca647f7b5c16f3ca19669f4254e3a9221b6b30",
+            "Loot a Trial Chamber Vault 1/500", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
 
 
     public static final CubitBase SHELLY = new CubitBase("Shelly", "Friendly little fella!","http://textures.minecraft.net/texture/50a9933a3b10489d38f6950c4e628bfcf9f7a27f8d84666f04f14d5374252972",
-            "???", "---", new HashMap<>(){{
+            "Obtained from Treasure Tracking", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase SHELLY_RUSTIC = new CubitBase("Rustic Shelly", "Friendly little fella!","http://textures.minecraft.net/texture/103ec3e9740f3dfc2246c3f4ec9c931e1ce58f02014dc2e5b6375f997a7ca4a5",
-            "???", "---", new HashMap<>(){{
+            "Obtained from Treasure Tracking", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -515,12 +540,46 @@ public class CubitBase {
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase SHELLY_VANILLA = new CubitBase("Vanilla Shelly", "Looks tasty!","http://textures.minecraft.net/texture/7b7081ef63558972887c3cb03af0a99fcd2762eb4c5ed301d8a976bc1e59f435",
-            "???", "---", new HashMap<>(){{
+            "Obtained from Treasure Tracking during Anniversary Event", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase SHELLY_COCOA = new CubitBase("Cocoa Shelly", "Looks tasty!","http://textures.minecraft.net/texture/41c5e579f55e344b4fc0365de8346e621693b155ff5d817909fa3a0b806bbc94",
-            "???", "---", new HashMap<>(){{
+            "Obtained from Treasure Tracking during Anniversary Event", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+
+
+    public static final CubitBase POTTARI_DUSTY = new CubitBase("Dusty Pottari", "Fancy little fella!","http://textures.minecraft.net/texture/d6a27489cd66709aa85adfe073e961618ac86d025bcfe5fbaa97137ef771c35d",
+            "Combine 3 Dusty Porrari Shards at Mason's Workshop.", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase POTTARI_VERDANT = new CubitBase("Verdant Pottari", "Fancy little fella!","http://textures.minecraft.net/texture/67f4cfd173f987df5c7a6259ab7c3f4db96a42aab20460dc91d103c2616cd207",
+            "Combine 3 Verdant Porrari Shards at Mason's Workshop.", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase POTTARI_TIDE = new CubitBase("Tide Pottari", "Fancy little fella!","http://textures.minecraft.net/texture/bcdb2f398303025424bfb2db0e2cc053c127878e573fcc37c800e5839a343fee",
+            "Combine 3 Tidal Porrari Shards at Mason's Workshop.", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase POTTARI_MOSAIC = new CubitBase("Mosaic Pottari", "Fancy little fella!","http://textures.minecraft.net/texture/1fdfa7efd2a0b14d2e94b4b5e429121524255c8cc4e8c21695d72ee7c5c70c7",
+            "Combine a Dusty, Verdant, and Tide Porrari Shards at Mason's Workshop.", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+
+
+    public static final CubitBase BUDLET_TURNIP = new CubitBase("Turnip Budlet", "Nice and fresh!", "http://textures.minecraft.net/texture/5ed984ae1c2fbfd459d62a9c9c2f8a5110b61d3e9dea4b329ad2ffd5c1874eea",
+            "Harvesting Wheat, Carrots, Potatoes, or Beetroot 1/20000", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
+    public static final CubitBase BUDLET_ORNATE = new CubitBase("Ornate Budlet", "Blooming with primal energy!", "http://textures.minecraft.net/texture/5ed984ae1c2fbfd459d62a9c9c2f8a5110b61d3e9dea4b329ad2ffd5c1874eea",
+            "Harvesting Pitcher Plant or Torchflower 1/300", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -551,6 +610,11 @@ public class CubitBase {
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
+    public static final CubitBase BUFORD_BABY = new CubitBase("Baby Buford", "He stands unbroken.","http://textures.minecraft.net/texture/d64e08e6917972a07c86db4ef1abdf1996328cf419b3fb51eded27b9fd86333b",
+            "Defend a village from a raid 1/50", "---", new HashMap<>(){{
+        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
+        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
+    }}, Rarity.COMMON);
 
 
     public static final CubitBase BUU = new CubitBase("Buu", "Very spooky!","http://textures.minecraft.net/texture/503c6479ff569d59cba9bd2c9e539d9e804c293ad011a07cd1dc68efb07c9e6a",
@@ -565,15 +629,6 @@ public class CubitBase {
     }}, Rarity.COMMON);
     public static final CubitBase IRIS_CRIMSON = new CubitBase("Crimson Iris", "???","http://textures.minecraft.net/texture/3a76b55303875962ac94dd0db41058333cc39c70cd4e915b0d6d1e085346f1e4",
             "???", "---", new HashMap<>(){{
-        put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
-        put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
-    }}, Rarity.COMMON);
-
-
-
-
-    public static final CubitBase GOOBER_PARTY = new CubitBase("Party Goober", "It's finally out! Woohoo!","http://textures.minecraft.net/texture/fe7294e330872de8c87085f94b58c0b8a42ed2c59cdbc6efdc526c5b58cff7b",
-            "Fishing during the Cubits anniversary event 1/300", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
@@ -608,12 +663,12 @@ public class CubitBase {
 
 
     public static final CubitBase AXIE_CRYSTAL = new CubitBase("Crystal Axie", "Pretty shiny!","http://textures.minecraft.net/texture/5317ae0dea872a6fa6e79a17a36551cb546fe29be49e8c3308992c069225c931",
-            "Breeding Bees during Christmas event 1/500", "---", new HashMap<>(){{
+            "Sigilstone bought from the Curiosity Merchant", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);
     public static final CubitBase BLAZE_CRYSTAL = new CubitBase("Crystal Blaze", "Very pretty!","http://textures.minecraft.net/texture/e0e8da3634e34438ef22d7fbfeaafb89d146ae3234c9d6626377617a3b9a6a74",
-            "Breeding Bees during Christmas event 1/500", "---", new HashMap<>(){{
+            "Sigilstone bought from the Curiosity Merchant", "---", new HashMap<>(){{
         put(CubitStat.STAMINA, 1.0); put(CubitStat.FLY, 1.0); put(CubitStat.SWIM, 1.0); put(CubitStat.POWER, 1.0);
         put(CubitStat.RUN, 1.0); put(CubitStat.MYSTIC, 1.0); put(CubitStat.DARK_MAGIC, 1.0);
     }}, Rarity.COMMON);

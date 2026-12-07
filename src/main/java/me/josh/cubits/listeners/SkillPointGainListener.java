@@ -3,8 +3,7 @@ package me.josh.cubits.listeners;
 import me.josh.cubits.Main;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.playerdata.PlayerStat;
-import me.josh.cubits.playerdata.PlayerVariables;
-import me.josh.cubits.utils.SoundUtil;
+import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Biome;
@@ -12,279 +11,313 @@ import org.bukkit.block.Block;
 import org.bukkit.block.data.Ageable;
 import org.bukkit.block.data.BlockData;
 import org.bukkit.enchantments.Enchantment;
-import org.bukkit.entity.*;
+import org.bukkit.entity.EnderDragon;
+import org.bukkit.entity.Enemy;
+import org.bukkit.entity.Item;
+import org.bukkit.entity.LivingEntity;
+import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.inventory.FurnaceExtractEvent;
-import org.bukkit.event.player.*;
+import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.event.player.PlayerHarvestBlockEvent;
+import org.bukkit.event.player.PlayerItemConsumeEvent;
 import org.bukkit.inventory.ItemStack;
-import org.bukkit.material.Crops;
 
-import java.util.Random;
-
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class SkillPointGainListener implements Listener {
+    private static final Set<Material> BASIC_MINING_BLOCKS = EnumSet.of(
+            Material.STONE,
+            Material.DEEPSLATE,
+            Material.DIORITE,
+            Material.GRANITE,
+            Material.ANDESITE,
+            Material.CALCITE,
+            Material.TUFF,
+            Material.COBBLESTONE,
+            Material.MOSSY_COBBLESTONE,
+            Material.BLACKSTONE,
+            Material.NETHERRACK,
+            Material.SANDSTONE,
+            Material.RED_SANDSTONE,
+            Material.END_STONE,
+            Material.GRAVEL
+    );
+
+    private static final Set<Material> LEAVES = EnumSet.of(
+            Material.OAK_LEAVES,
+            Material.SPRUCE_LEAVES,
+            Material.BIRCH_LEAVES,
+            Material.ACACIA_LEAVES,
+            Material.DARK_OAK_LEAVES,
+            Material.MANGROVE_LEAVES,
+            Material.CHERRY_LEAVES,
+            Material.AZALEA_LEAVES,
+            Material.FLOWERING_AZALEA_LEAVES
+    );
 
     private final Main plugin;
+
     public SkillPointGainListener(Main plugin) {
         this.plugin = plugin;
     }
 
-
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerFish(PlayerFishEvent event) {
-        final Player player = event.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-
-        if (event.getCaught() instanceof Item) {
-            playerProfile.addStats(PlayerStat.FISHING, 20);
+        if (event.getState() != PlayerFishEvent.State.CAUGHT_FISH) {
+            return;
         }
 
+        if (!(event.getCaught() instanceof Item)) {
+            return;
+        }
+
+        addPlayerStat(event.getPlayer(), PlayerStat.FISHING, 20);
     }
 
+    @EventHandler(ignoreCancelled = true)
+    public void onDeath(EntityDeathEvent event) {
+        LivingEntity killedEntity = event.getEntity();
+        Player killer = killedEntity.getKiller();
 
-    @EventHandler
-    public void onDeath(EntityDeathEvent e) {
-        Entity entity = e.getEntity();
-        if (e.getEntity().getKiller() != null) {
-            Entity killer = e.getEntity().getKiller();
-            final Player player = e.getEntity().getKiller();
-            PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+        if (killer == null) {
+            return;
+        }
 
-            //ENDER DRAGON PET DROP
-            if (killer instanceof Player) {
-                if (entity instanceof EnderDragon) {
-                    playerProfile.addStats(PlayerStat.ADVENTURING, 500);
-                }
-            }
+        PlayerProfile profile = getProfile(killer);
 
-            if (killer instanceof Player) {
-                if (entity instanceof Zombie || entity instanceof Skeleton || entity instanceof Spider || entity instanceof Creeper || entity instanceof CaveSpider || entity instanceof Husk || entity instanceof Stray || entity instanceof Bogged || entity instanceof ZombieVillager || entity instanceof Phantom || entity instanceof Enderman || entity instanceof Endermite || entity instanceof Silverfish || entity instanceof Slime || entity instanceof Blaze || entity instanceof WitherSkeleton || entity instanceof Piglin || entity instanceof PigZombie || entity instanceof Blaze || entity instanceof Breeze || entity instanceof Guardian || entity instanceof ElderGuardian || entity instanceof Wither || entity instanceof Shulker || entity instanceof Creaking) {
-                    playerProfile.addStats(PlayerStat.ADVENTURING, 3);
-                }
-            }
+        if (profile == null) {
+            return;
+        }
 
-            // End of Mobs Killed Event
+        if (killedEntity instanceof EnderDragon) {
+            profile.addStats(PlayerStat.ADVENTURING, 500);
+            return;
+        }
+
+        if (killedEntity instanceof Enemy) {
+            profile.addStats(PlayerStat.ADVENTURING, 3);
         }
     }
 
-
-    @EventHandler
-    public void onBreak(BlockBreakEvent e) {
-
-        Player player = e.getPlayer();
-        Block block = (Block) e.getBlock();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-
-        if (block.getType() == Material.STONE || block.getType() == Material.DEEPSLATE || block.getType() == Material.DIORITE || block.getType() == Material.GRANITE || block.getType() == Material.ANDESITE || block.getType() == Material.CALCITE || block.getType() == Material.TUFF || block.getType() == Material.COBBLESTONE || block.getType() == Material.MOSSY_COBBLESTONE || block.getType() == Material.BLACKSTONE || block.getType() == Material.NETHERRACK || block.getType() == Material.DIORITE || block.getType() == Material.SANDSTONE || block.getType() == Material.RED_SANDSTONE || block.getType() == Material.END_STONE || block.getType() == Material.GRAVEL) {
-            playerProfile.addStats(PlayerStat.MINING, 1);
-        }
-
-        if (block.getType() == Material.DEAD_BUSH && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH) && e.getPlayer().getInventory().getItemInMainHand().getType() != Material.SHEARS) {
-            playerProfile.addStats(PlayerStat.FORAGING, 30);
-        }
-
-        if (block.getType() == Material.DIAMOND_ORE || block.getType() == Material.DEEPSLATE_DIAMOND_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 200);
-        }
-
-        if (block.getType() == Material.EMERALD_ORE || block.getType() == Material.DEEPSLATE_EMERALD_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.COAL_ORE || block.getType() == Material.DEEPSLATE_COAL_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.COPPER_ORE || block.getType() == Material.DEEPSLATE_COPPER_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.IRON_ORE || block.getType() == Material.DEEPSLATE_IRON_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.GOLD_ORE || block.getType() == Material.DEEPSLATE_GOLD_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.LAPIS_ORE || block.getType() == Material.DEEPSLATE_LAPIS_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType() == Material.REDSTONE_ORE || block.getType() == Material.DEEPSLATE_REDSTONE_ORE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            playerProfile.addStats(PlayerStat.MINING, 300);
-        }
-
-        if (block.getType().toString().contains("ORE") && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            Random r = new Random();
-            float chance = r.nextFloat();
-            int miningLevelBoost = playerProfile.getPlayerLevel(PlayerStat.MINING);
-            if(miningLevelBoost > 50) {
-                miningLevelBoost = 50;
-            }
-            if (chance <= (10 + miningLevelBoost)/10000f) { // 1/1000 Base odds, LV.30 halves it to 1/250
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                //SoundUtil.PlaySoundAll(Sound.ENTITY_GENERIC_EXPLODE, 1, 1);
-                int playerMiningLevel = playerProfile.getPlayerLevel(PlayerStat.MINING);
-                playerProfile.addStats(PlayerStat.MINING, playerMiningLevel * 100);
-                player.sendMessage("Your pickaxe lets out a roar, granting a " + (playerMiningLevel * 100) + " mining EXP boost!" );
-            }
-        }
-
-        if (block.getType().toString().contains("LOG")) {
-            playerProfile.addStats(PlayerStat.FORAGING, 10);
-        }
-
-        if (block.getType() == Material.OAK_LEAVES || block.getType() == Material.SPRUCE_LEAVES || block.getType() == Material.BIRCH_LEAVES || block.getType() == Material.ACACIA_LEAVES || block.getType() == Material.DARK_OAK_LEAVES || block.getType() == Material.MANGROVE_LEAVES || block.getType() == Material.CHERRY_LEAVES || block.getType() == Material.AZALEA_LEAVES || block.getType() == Material.FLOWERING_AZALEA_LEAVES && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH) && !(e.getPlayer().getInventory().getItemInMainHand().getType() == Material.SHEARS)) {
-            playerProfile.addStats(PlayerStat.FORAGING, 3);
-        }
-
-
-        if (block.getType() == Material.BEETROOTS && block.getState().getData() instanceof Crops) {
-
-            BlockData wheatData = block.getBlockData();
-            org.bukkit.block.data.Ageable age = (org.bukkit.block.data.Ageable) wheatData;
-            if(age.getAge() == age.getMaximumAge()){
-                playerProfile.addStats(PlayerStat.FARMING, 8);
-            }
-        }
-
-
-        if (block.getType() == Material.CARROTS && block.getState().getData() instanceof Crops) {
-
-            BlockData wheatData = block.getBlockData();
-            org.bukkit.block.data.Ageable age = (org.bukkit.block.data.Ageable) wheatData;
-            if(age.getAge() == age.getMaximumAge()){
-                playerProfile.addStats(PlayerStat.FARMING, 6);
-            }
-        }
-
-
-        if (block.getType() == Material.WHEAT && block.getState().getData() instanceof Crops) {
-
-            BlockData wheatData = block.getBlockData();
-            org.bukkit.block.data.Ageable age = (org.bukkit.block.data.Ageable) wheatData;
-            if(age.getAge() == age.getMaximumAge()){
-                playerProfile.addStats(PlayerStat.FARMING, 6);
-            }
-        }
-
-
-        if (block.getType() == Material.POTATOES && block.getState().getData() instanceof Crops) {
-
-            if (player.getWorld().getBiome(player.getLocation().getBlockX(), player.getLocation().getBlockZ()).equals(Biome.TAIGA)) {
-
-                BlockData wheatData = block.getBlockData();
-                org.bukkit.block.data.Ageable age = (org.bukkit.block.data.Ageable) wheatData;
-                if(age.getAge() == age.getMaximumAge()){
-                    playerProfile.addStats(PlayerStat.FARMING, 6);
-                }
-            }
-        }
-
-
-        if (block.getType() == Material.COCOA && block.getState().getData() instanceof Crops) {
-
-            BlockData wheatData = block.getBlockData();
-            org.bukkit.block.data.Ageable age = (Ageable) wheatData;
-            if(age.getAge() == age.getMaximumAge()){
-                playerProfile.addStats(PlayerStat.FARMING, 18);
-            }
-        }
-
-
-        // End of Block Break Event
-    }
-
-
-    @EventHandler
-    public void PlayerItemConsumeEvent(PlayerItemConsumeEvent e) {
-        Player player = e.getPlayer();
-        ItemStack item = e.getItem();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-
-        if (item.getType() == Material.COOKIE) {
-            playerProfile.addStats(PlayerStat.COOKING, 4);
-            //System.out.println(playerProfile.getStats().get(PlayerStat.COOKING));
-        }
-
-        // End of Item Consumed Events
-    }
-
-
-    @EventHandler
-    public void onHarvest(PlayerHarvestBlockEvent e) {
-        Player player = e.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-
-        if (e.getHarvestedBlock().getType().equals(Material.SWEET_BERRY_BUSH)) {
-            playerProfile.addStats(PlayerStat.FORAGING, 4);
-        }
-
-        if (e.getHarvestedBlock().getType().equals(Material.CAVE_VINES_PLANT)) {
-            playerProfile.addStats(PlayerStat.FORAGING, 4);
-        }
-
-
-        //END of Harvest Block Events
-    }
-
-
-    @EventHandler
-    public void onStrip(PlayerInteractEvent event) {
+    @EventHandler(ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
         Player player = event.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+        PlayerProfile profile = getProfile(player);
 
-        if (event.getAction() == Action.RIGHT_CLICK_BLOCK && event.getPlayer().getInventory().getItemInMainHand().getType().toString().contains("AXE")) {
-
+        if (profile == null) {
+            return;
         }
 
+        Block block = event.getBlock();
+        Material blockType = block.getType();
+        ItemStack tool = player.getInventory().getItemInMainHand();
 
+        handleMiningBreak(player, profile, blockType, tool);
+        handleForagingBreak(profile, blockType, tool);
+        handleFarmingBreak(player, profile, block);
     }
 
+    @EventHandler(ignoreCancelled = true)
+    public void onItemConsume(PlayerItemConsumeEvent event) {
+        ItemStack consumedItem = event.getItem();
+
+        if (consumedItem == null || consumedItem.getType() != Material.COOKIE) {
+            return;
+        }
+
+        addPlayerStat(event.getPlayer(), PlayerStat.COOKING, 4);
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onHarvest(PlayerHarvestBlockEvent event) {
+        Player player = event.getPlayer();
+        Material harvestedType = event.getHarvestedBlock().getType();
+
+        if (harvestedType == Material.SWEET_BERRY_BUSH
+                || harvestedType == Material.CAVE_VINES_PLANT
+                || harvestedType == Material.CAVE_VINES) {
+            addPlayerStat(player, PlayerStat.FORAGING, 4);
+        }
+    }
 
     @EventHandler
-    public void onBlockClick(FurnaceExtractEvent event){
+    public void onFurnaceExtract(FurnaceExtractEvent event) {
         Player player = event.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-        int amount = event.getItemAmount();
+        int itemAmount = Math.max(0, event.getItemAmount());
+        int expPerItem = getCookingExpPerSmeltedItem(event.getItemType());
 
-        if(event.getItemType() == Material.BAKED_POTATO){
-            for(int i = 0; i <= amount; i++) {
-                playerProfile.addStats(PlayerStat.COOKING, 6);
-                }
-            }
-
-        if(event.getItemType() == Material.COOKED_BEEF || event.getItemType() == Material.COOKED_PORKCHOP || event.getItemType() == Material.COOKED_MUTTON){
-            for(int i = 0; i <= amount; i++) {
-                playerProfile.addStats(PlayerStat.COOKING, 12);
-            }
+        if (itemAmount <= 0 || expPerItem <= 0) {
+            return;
         }
 
-        if(event.getItemType() == Material.COOKED_CHICKEN){
-            for(int i = 0; i <= amount; i++) {
-                playerProfile.addStats(PlayerStat.COOKING, 6);
-            }
-        }
-
-        if(event.getItemType() == Material.COOKED_RABBIT){
-            for(int i = 0; i <= amount; i++) {
-                playerProfile.addStats(PlayerStat.COOKING, 30);
-            }
-        }
-
-        //END OF FURNACE EVENTS
+        addPlayerStat(player, PlayerStat.COOKING, itemAmount * expPerItem);
     }
 
+    private void handleMiningBreak(
+            Player player,
+            PlayerProfile profile,
+            Material blockType,
+            ItemStack tool
+    ) {
+        if (BASIC_MINING_BLOCKS.contains(blockType)) {
+            profile.addStats(PlayerStat.MINING, 1);
+        }
 
+        int oreExp = getOreMiningExp(blockType);
 
+        if (oreExp > 0 && !hasSilkTouch(tool)) {
+            profile.addStats(PlayerStat.MINING, oreExp);
+        }
 
+        if (isOre(blockType) && !hasSilkTouch(tool)) {
+            rollMiningExpBoost(player, profile);
+        }
+    }
 
+    private void handleForagingBreak(PlayerProfile profile, Material blockType, ItemStack tool) {
+        if (blockType == Material.DEAD_BUSH
+                && !hasSilkTouch(tool)
+                && !isShears(tool)) {
+            profile.addStats(PlayerStat.FORAGING, 30);
+        }
 
-    //THE END
+        if (isLog(blockType)) {
+            profile.addStats(PlayerStat.FORAGING, 10);
+        }
 
+        if (LEAVES.contains(blockType)
+                && !hasSilkTouch(tool)
+                && !isShears(tool)) {
+            profile.addStats(PlayerStat.FORAGING, 3);
+        }
+    }
+
+    private void handleFarmingBreak(Player player, PlayerProfile profile, Block block) {
+        Material blockType = block.getType();
+
+        if (!isFullyGrown(block)) {
+            return;
+        }
+
+        switch (blockType) {
+            case BEETROOTS -> profile.addStats(PlayerStat.FARMING, 8);
+            case CARROTS, WHEAT -> profile.addStats(PlayerStat.FARMING, 6);
+            case POTATOES -> {
+                if (player.getLocation().getBlock().getBiome() == Biome.TAIGA) {
+                    profile.addStats(PlayerStat.FARMING, 6);
+                }
+            }
+            case COCOA -> profile.addStats(PlayerStat.FARMING, 18);
+            default -> {
+                // Not a farming stat crop.
+            }
+        }
+    }
+
+    private void rollMiningExpBoost(Player player, PlayerProfile profile) {
+        int miningLevel = Math.min(50, profile.getPlayerLevel(PlayerStat.MINING));
+        float chance = (10.0F + miningLevel) / 10000.0F;
+
+        if (ThreadLocalRandom.current().nextFloat() >= chance) {
+            return;
+        }
+
+        int boostAmount = Math.max(100, profile.getPlayerLevel(PlayerStat.MINING) * 100);
+
+        profile.addStats(PlayerStat.MINING, boostAmount);
+
+        player.playSound(player.getLocation(), Sound.BLOCK_NOTE_BLOCK_PLING, 1.0F, 1.0F);
+
+        player.sendMessage(
+                ChatColor.GRAY + "Your pickaxe lets out a roar, granting a "
+                        + ChatColor.AQUA + boostAmount
+                        + ChatColor.GRAY + " Mining EXP boost!"
+        );
+    }
+
+    private int getOreMiningExp(Material material) {
+        return switch (material) {
+            case DIAMOND_ORE, DEEPSLATE_DIAMOND_ORE -> 200;
+
+            case EMERALD_ORE,
+                 DEEPSLATE_EMERALD_ORE,
+                 COAL_ORE,
+                 DEEPSLATE_COAL_ORE,
+                 COPPER_ORE,
+                 DEEPSLATE_COPPER_ORE,
+                 IRON_ORE,
+                 DEEPSLATE_IRON_ORE,
+                 GOLD_ORE,
+                 DEEPSLATE_GOLD_ORE,
+                 LAPIS_ORE,
+                 DEEPSLATE_LAPIS_ORE,
+                 REDSTONE_ORE,
+                 DEEPSLATE_REDSTONE_ORE -> 10;
+
+            default -> 0;
+        };
+    }
+
+    private int getCookingExpPerSmeltedItem(Material material) {
+        return switch (material) {
+            case BAKED_POTATO, COOKED_CHICKEN -> 6;
+            case COOKED_BEEF, COOKED_PORKCHOP, COOKED_MUTTON -> 12;
+            case COOKED_RABBIT -> 30;
+            default -> 0;
+        };
+    }
+
+    private boolean isFullyGrown(Block block) {
+        if (block == null) {
+            return false;
+        }
+
+        BlockData blockData = block.getBlockData();
+
+        if (!(blockData instanceof Ageable ageable)) {
+            return false;
+        }
+
+        return ageable.getAge() >= ageable.getMaximumAge();
+    }
+
+    private boolean hasSilkTouch(ItemStack itemStack) {
+        return itemStack != null && itemStack.containsEnchantment(Enchantment.SILK_TOUCH);
+    }
+
+    private boolean isShears(ItemStack itemStack) {
+        return itemStack != null && itemStack.getType() == Material.SHEARS;
+    }
+
+    private boolean isOre(Material material) {
+        return material != null && material.name().contains("ORE");
+    }
+
+    private boolean isLog(Material material) {
+        return material != null && material.name().contains("LOG");
+    }
+
+    private void addPlayerStat(Player player, PlayerStat stat, int amount) {
+        PlayerProfile profile = getProfile(player);
+
+        if (profile == null) {
+            return;
+        }
+
+        profile.addStats(stat, amount);
+    }
+
+    private PlayerProfile getProfile(Player player) {
+        if (player == null || plugin.getPlayerProfileManager() == null) {
+            return null;
+        }
+
+        return plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+    }
 }

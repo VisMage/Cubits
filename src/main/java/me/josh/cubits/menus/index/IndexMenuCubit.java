@@ -6,10 +6,7 @@ import me.josh.cubits.cubitdata.CubitDatabase;
 import me.josh.cubits.cubitentity.CreateHead;
 import me.josh.cubits.items.ItemBase;
 import me.josh.cubits.playerdata.PlayerProfile;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -113,7 +110,8 @@ public class IndexMenuCubit {
 
             if(plugin.getGlobalCubitStatistics().getCubitsObtainedByCubitBase().containsKey(current)){
                 lore.add("Found: " + plugin.getGlobalCubitStatistics().getCubitsObtainedByCubitBase().get(current));
-                lore.add("First Owner: " + Bukkit.getOfflinePlayer(firstUuid).getPlayer());
+                lore.add("First Owner: " + getOfflineUsername(firstUuid));
+                //lore.add("First Owner: " + Bukkit.getOfflinePlayer(firstUuid).getPlayer());
                 //lore.add("First Owner: " + Bukkit.getOfflinePlayer(plugin.getGlobalCubitStatistics().getFirstPlayerByCubitBase().get(current)));
             }else{
                 lore.add("Found: 0");
@@ -136,6 +134,20 @@ public class IndexMenuCubit {
 
         }
         p.openInventory(gui);
+    }
+
+    private static String getOfflineUsername(UUID uuid) {
+        if (uuid == null) {
+            return "---";
+        }
+
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(uuid);
+
+        if (offlinePlayer.getName() != null && !offlinePlayer.getName().isBlank()) {
+            return offlinePlayer.getName();
+        }
+
+        return uuid.toString();
     }
 
 }

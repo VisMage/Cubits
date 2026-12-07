@@ -1,6 +1,7 @@
 package me.josh.cubits.menus.shopkeepers;
 
 import me.josh.cubits.items.ItemBase;
+import me.josh.cubits.items.ObtainTreat;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -19,6 +20,7 @@ public class ShopkeeperRandomStock {
     public static final ShopkeeperRandomStock FISHING_SHOP;
     public static final ShopkeeperRandomStock BOBA_SHOP;
     public static final ShopkeeperRandomStock SLAYER_SHOP;
+    public static final ShopkeeperRandomStock COMBAT_SHOP;
 
     public static final ShopkeeperRandomStock FISHING_TREASURE;
     public static final ShopkeeperRandomStock FORAGING_TREASURE;
@@ -47,6 +49,7 @@ public class ShopkeeperRandomStock {
         GENERAL_STORE.weightByShopEntry.put(ItemBase.GREEN_APPLE, 5);
         GENERAL_STORE.weightByShopEntry.put(ItemBase.MUFFIN, 5);
         GENERAL_STORE.weightByShopEntry.put(ItemBase.SNOWTATO, 5);
+        GENERAL_STORE.weightByShopEntry.put(ItemBase.RICE, 15);
         GENERAL_STORE.weightByShopEntry.put(ItemBase.SUGAR_COOKIE, 2);
         GENERAL_STORE.weightByShopEntry.put(ItemBase.MYSTIC_POWER_FRUIT, 1);
         GENERAL_STORE.weightByShopEntry.put(ItemBase.MYSTIC_FLY_FRUIT, 1);
@@ -81,6 +84,7 @@ public class ShopkeeperRandomStock {
         FARMER_SHOP.weightByShopEntry.put(ItemBase.MAHNA_PETALS, 5);
         FARMER_SHOP.weightByShopEntry.put(ItemBase.ROVITA, 5);
         FARMER_SHOP.weightByShopEntry.put(ItemBase.HONEYDEW, 5);
+        FARMER_SHOP.weightByShopEntry.put(ItemBase.RICE, 5);
 
 
         DESERT_TRADER = new ShopkeeperRandomStock();
@@ -132,17 +136,24 @@ public class ShopkeeperRandomStock {
 
 
         CURIOSITY_MERCHANT = new ShopkeeperRandomStock();
-        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MUFFIN, 3);
-        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.PRETZEL, 3);
-        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.HEARTY_TURNIP, 3);
-        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.CINNAMONROLL, 3);
-        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SUGAR_COOKIE, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.GOLDEN_BRAMBLE_FRUIT, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.GOLDEN_CURACURACARROT, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.GOLDEN_HEARTY_TURNIP, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.GOLDEN_FISHY_CRACKER, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SUGAR_COOKIE, 3);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.BELLETHORN, 2);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.GEM_BERRY, 3);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MYSTIC_POWER_FRUIT, 1);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MYSTIC_FLY_FRUIT, 1);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MYSTIC_RUN_FRUIT, 1);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MYSTIC_SWIM_FRUIT, 1);
         CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.MYSTIC_STAMINA_FRUIT, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SCROLL_CHEF_POTION, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SCROLL_CRUSADER_POTION, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SCROLL_MIDUS_POTION, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SPELLBOOK_LUCKY1, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SPELLBOOK_PLUNDER1, 1);
+        CURIOSITY_MERCHANT.weightByShopEntry.put(ItemBase.SPELLBOOK_GRACEFUL, 1);
 
 
         WANDERING_TRADER = new ShopkeeperRandomStock();
@@ -151,12 +162,13 @@ public class ShopkeeperRandomStock {
 
 
         FISHING_TREASURE = new ShopkeeperRandomStock();
-        FISHING_TREASURE.weightByShopEntry.put(ItemBase.FISHY_CRACKER, 10);
+        FISHING_TREASURE.weightByShopEntry.put(ItemBase.FISHY_CRACKER, 8);
         FISHING_TREASURE.weightByShopEntry.put(ItemBase.GOLDEN_FISHY_CRACKER, 1);
         FISHING_TREASURE.weightByShopEntry.put(ItemBase.DEEPSEA_SUSHI, 4);
-        FISHING_TREASURE.weightByShopEntry.put(ItemBase.BAIT_DEEPSEA, 4);
-        FISHING_TREASURE.weightByShopEntry.put(ItemBase.BAIT_TROPICAL, 4);
+        FISHING_TREASURE.weightByShopEntry.put(ItemBase.BAIT_DEEPSEA, 3);
+        FISHING_TREASURE.weightByShopEntry.put(ItemBase.BAIT_TROPICAL, 3);
         FISHING_TREASURE.weightByShopEntry.put(ItemBase.BANANA, 4);
+        FISHING_TREASURE.weightByShopEntry.put(ItemBase.SEAWEED, 10);
 
 
         FORAGING_TREASURE = new ShopkeeperRandomStock();
@@ -180,6 +192,10 @@ public class ShopkeeperRandomStock {
         FISHING_SHOP.weightByShopEntry.put(ItemBase.DEEPSEA_SUSHI, 40);
         FISHING_SHOP.weightByShopEntry.put(ItemBase.BAIT_DEEPSEA, 40);
         FISHING_SHOP.weightByShopEntry.put(ItemBase.BAIT_TROPICAL, 40);
+        FISHING_SHOP.weightByShopEntry.put(ItemBase.SEAWEED, 80);
+        FISHING_SHOP.weightByShopEntry.put(ItemBase.KEY_PIRATE, 5);
+
+
 
 
         BOBA_SHOP = new ShopkeeperRandomStock();
@@ -190,6 +206,22 @@ public class ShopkeeperRandomStock {
         BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_MOONFISH, 10);
         BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_SHROOMA_RED, 10);
         BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_SHROOMA_BROWN, 10);
+
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_BATFISH, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_CATFISH, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_BEASTFIN, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_TETRAMINO, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_SNAD, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_SANDSNAPPER, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_CROWNFISH, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_BLOBFISH, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_FLYING_MAKKO, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_ABYSS_SNAPPER, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_VOID_SQUID, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_PHOENIX_FISH, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_COMMON_BLUBHORSE, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_PETITE_BLUBHORSE, 10);
+        BOBA_SHOP.weightByShopEntry.put(ItemBase.FISH_TIDAL_SHELLFISH, 10);
 
 
 
@@ -206,6 +238,17 @@ public class ShopkeeperRandomStock {
         SLAYER_SHOP.weightByShopEntry.put(ItemBase.SLAYER_BANDANA, 30);
         SLAYER_SHOP.weightByShopEntry.put(ItemBase.SPIKED_BARB, 30);
 
+        COMBAT_SHOP = new ShopkeeperRandomStock();
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.DUSTBERRY, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.BRAMBLE_FRUIT, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.MULCHBERRY, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.CAVE_CARROT, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.COCOA_BEANS, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.GARLIC, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.ROCK_SHROOM, 10);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.IRONSHROOM, 8);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.SLAYER_BANDANA, 3);
+        COMBAT_SHOP.weightByShopEntry.put(ItemBase.SPIKED_BARB, 3);
 
 
 

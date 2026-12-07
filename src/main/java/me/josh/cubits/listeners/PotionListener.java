@@ -37,7 +37,7 @@ public class PotionListener implements Listener {
             if (killer instanceof Player){
                 if(playerProfile.getSlayerMob() == EntityType.EVOKER) {
                     if (killedMob == EntityType.ENDER_DRAGON || killedMob == EntityType.WITHER || killedMob == EntityType.ELDER_GUARDIAN || killedMob == EntityType.EVOKER || killedMob == EntityType.WARDEN && playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_TARGET_AMOUNT ) > playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_AMOUNT)){
-                        SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                        SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                         //playerProfile.addPlayerVariables(PlayerVariables.SLAYER_AMOUNT, 1);
                         return;
                     }
@@ -45,7 +45,7 @@ public class PotionListener implements Listener {
 
                 if(playerProfile.getSlayerMob() == EntityType.SPIDER) {
                     if (killedMob == EntityType.SPIDER || killedMob == EntityType.CAVE_SPIDER && playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_SPIDER_SQUASHER) && playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_TARGET_AMOUNT ) > playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_AMOUNT)){
-                        SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                        SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                         //playerProfile.addPlayerVariables(PlayerVariables.SLAYER_AMOUNT, 1);
                         return;
                     }
@@ -53,7 +53,7 @@ public class PotionListener implements Listener {
 
                 if(playerProfile.getSlayerMob() != null) {
                     if (killedMob == slayerMob && playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_TARGET_AMOUNT ) > playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_AMOUNT)){
-                        SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                        SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                         //playerProfile.addPlayerVariables(PlayerVariables.SLAYER_AMOUNT, 1);
                     }
                 }

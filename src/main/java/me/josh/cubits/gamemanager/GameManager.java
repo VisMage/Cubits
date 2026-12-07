@@ -5,58 +5,91 @@ import me.josh.cubits.cubitdata.CubitDatabase;
 import me.josh.cubits.cubitdata.GlobalCubitStatistics;
 import me.josh.cubits.cubitentity.Animator;
 import me.josh.cubits.cubitentity.CancelCubitGrieve;
+import me.josh.cubits.cubitentity.CubitIdleEmoteTask;
 import me.josh.cubits.cubitentity.WolfTeleportRadius;
 import me.josh.cubits.items.PotionDurationTask;
 import me.josh.cubits.listeners.*;
-import me.josh.cubits.listeners.bag.*;
-import me.josh.cubits.listeners.index.*;
+import me.josh.cubits.listeners.bag.BagCategoryListener;
+import me.josh.cubits.listeners.bag.BagCookingListener;
+import me.josh.cubits.listeners.bag.BagCosmeticListener;
+import me.josh.cubits.listeners.bag.BagDummyListener;
+import me.josh.cubits.listeners.bag.BagPotionListener;
+import me.josh.cubits.listeners.bag.BagTreatListener;
+import me.josh.cubits.listeners.bag.BagTrinketListener;
+import me.josh.cubits.listeners.index.IndexMenuCosmeticListener;
+import me.josh.cubits.listeners.index.IndexMenuCubitListener;
+import me.josh.cubits.listeners.index.IndexMenuDummyListener;
+import me.josh.cubits.listeners.index.IndexMenuListener;
+import me.josh.cubits.listeners.index.IndexMenuTreatsListener;
+import me.josh.cubits.menus.shopkeepers.HourlyShopStockRefreshTask;
 import me.josh.cubits.menus.shopkeepers.SetDailyShopStock;
+import me.josh.cubits.npcs.NpcDialogueRegistry;
 import me.josh.cubits.playerdata.PlayerProfileManager;
 import me.josh.cubits.shinycharm.ShinyCharmAnimator;
 import me.josh.cubits.shinycharm.ShinyCharmListener;
 import org.bukkit.Bukkit;
-import org.bukkit.event.HandlerList;
 import org.bukkit.event.Listener;
 
-import java.io.*;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.InvalidObjectException;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class GameManager {
+    private final Main plugin;
 
-    private Main plugin;
     private PlayerProfileManager playerProfileManager;
     private GlobalCubitStatistics globalCubitStatistic;
     private InitializePlayersListener cubitListener;
     private ShinyCharmAnimator shinyCharmAnimator;
+
     private boolean shouldSaveGameData;
 
-    public GameManager(Main plugin){
+    public GameManager(Main plugin) {
         this.plugin = plugin;
-        shouldSaveGameData = true;
+        this.shouldSaveGameData = true;
     }
 
-    public void init(){
+    public boolean init() {
         CubitDatabase.init();
-        if(hasSaveFile()){
-            loadSaveFile();
-        }else{
-            newSaveFile();
+
+        boolean dataReady;
+
+        if (hasSaveFile()) {
+            dataReady = loadSaveFile();
+        } else {
+            dataReady = newSaveFile();
         }
-        // Shop Items
+
+        if (!dataReady || playerProfileManager == null || globalCubitStatistic == null) {
+            shouldSaveGameData = false;
+            return false;
+        }
+
+        NpcDialogueRegistry.registerDefaults(plugin);
+
         new SetDailyShopStock();
 
-        // Shiny Charm Animator
         shinyCharmAnimator = new ShinyCharmAnimator(plugin);
         shinyCharmAnimator.shinyOnEnable();
 
         registerListeners();
         runScheduledTasks();
+
+        return true;
     }
 
-
-    public void registerListeners(){
-        // Listeners
+    public void registerListeners() {
         registerListener(cubitListener);
+
         registerListener(new MenuListener(plugin));
         registerListener(new PlayerStatMenuListener(plugin));
         registerListener(new PetMenuListener(plugin));
@@ -64,116 +97,281 @@ public class GameManager {
         registerListener(new FindTreatListener(plugin));
         registerListener(new SkillPointGainListener(plugin));
         registerListener(new StarterListener(plugin));
+        registerListener(new EnchantMenuListener(plugin));
+        registerListener(new SquadMenuListener(plugin));
+
         registerListener(new CancelCubitGrieve(plugin));
         registerListener(new TeleportOnWorldSwitch(plugin));
+        registerListener(new CubitWolfSafetyListener(plugin));
         registerListener(new JoinLeaveListener(plugin));
-        registerListener(new ShopkeeperListener(plugin));
-        registerListener(new SellitemStoreListener(plugin));
-        registerListener(new LootboxMenuListener(plugin));
         registerListener(new ChunkUnloadListener(plugin));
-        registerListener(new BagCatigoryListener(plugin));
+        registerListener(new RightClickCubitListener(plugin));
+        registerListener(new NpcDialogueListener(plugin));
+        registerListener(new MannequinProtectionListener());
+
+        registerListener(new ShopkeeperListener(plugin));
+        registerListener(new SellItemStoreListener(plugin));
+        registerListener(new LootboxMenuListener(plugin));
+
+        registerListener(new BagCategoryListener(plugin));
         registerListener(new BagTreatListener(plugin));
         registerListener(new BagDummyListener(plugin));
         registerListener(new BagTrinketListener(plugin));
         registerListener(new BagCosmeticListener(plugin));
         registerListener(new BagCookingListener(plugin));
-        registerListener(new SummeryListener(plugin));
-        registerListener(new RightClickCubitListener(plugin));
+        registerListener(new BagPotionListener(plugin));
+
+        registerListener(new SummaryListener(plugin));
+
         registerListener(new IndexMenuListener(plugin));
         registerListener(new IndexMenuTreatsListener(plugin));
         registerListener(new IndexMenuCosmeticListener(plugin));
         registerListener(new IndexMenuDummyListener(plugin));
         registerListener(new IndexMenuCubitListener(plugin));
+
         registerListener(new RebirthMenuListener(plugin));
         registerListener(new TreasureChestListener(plugin));
         registerListener(new FindTokenListener(plugin));
         registerListener(new FindTreasureChestListener(plugin));
+        registerListener(new SigilAltarListener(plugin));
+
         registerListener(new FishingListener(plugin));
+        registerListener(new FishingBaitMenuListener(plugin));
+        registerListener(new FishingBaitListener(plugin));
         registerListener(new QuestListener(plugin));
         registerListener(new QuestMenuListener(plugin));
         registerListener(new SlayerMenuListener(plugin));
         registerListener(new SlayerUpgradeMenuListener(plugin));
         registerListener(new FishermanMenuListener(plugin));
         registerListener(new FishingUpgradeMenuListener(plugin));
-        registerListener(new BagPotionListener(plugin));
+        registerListener(new LeaderboardMenuListener(plugin));
+
         registerListener(new PotionListener(plugin));
         registerListener(new RibbonMenuListener(plugin));
         registerListener(new AchievementMenuListener(plugin));
         registerListener(new AchievementListener(plugin));
         registerListener(new ShinyCharmListener(plugin));
         registerListener(new TreasureTrackerMenuListener(plugin));
-
     }
 
-    public void registerListener(Listener listener){
-        plugin.getServer().getPluginManager().registerEvents(listener,plugin);
+    public void registerListener(Listener listener) {
+        if (listener == null) {
+            plugin.getLogger().warning("Skipped registering a null listener.");
+            return;
+        }
+
+        plugin.getServer().getPluginManager().registerEvents(listener, plugin);
     }
 
-    public void newSaveFile(){
-        plugin.getLogger().info("New Save File Created");
-        plugin.getServer().getScheduler().cancelTasks(plugin);
-        HandlerList.unregisterAll(plugin);
-        playerProfileManager = new PlayerProfileManager(plugin);
-        globalCubitStatistic = new GlobalCubitStatistics();
-        cubitListener = new InitializePlayersListener(plugin);
+    private boolean newSaveFile() {
+        plugin.getLogger().info("Creating new Save Data");
+
+        try {
+            playerProfileManager = new PlayerProfileManager(plugin);
+            globalCubitStatistic = new GlobalCubitStatistics();
+
+            cubitListener = new InitializePlayersListener(plugin);
+            shouldSaveGameData = true;
+
+            if (!saveGameData()) {
+                plugin.getLogger().severe("New save data was created in memory, but could not be written to disk.");
+                shouldSaveGameData = false;
+                return false;
+            }
+
+            createTimestampedBackup("new-save");
+
+            return true;
+        } catch (Exception e) {
+            plugin.getLogger().severe("Creating new save data failed.");
+            shouldSaveGameData = false;
+            e.printStackTrace();
+            return false;
+        }
     }
 
-    public void runScheduledTasks(){
-        // The task to run every second
+    private boolean loadSaveFile() {
+        plugin.getLogger().info("Loading Save Data");
+
+        try (ObjectInputStream in = new ObjectInputStream(new FileInputStream(getSaveFile()))) {
+            SaveData saveData = (SaveData) in.readObject();
+
+            if (saveData == null) {
+                throw new InvalidObjectException("SaveData was null.");
+            }
+
+            if (saveData.playerProfileManager == null) {
+                throw new InvalidObjectException("SaveData was missing PlayerProfileManager.");
+            }
+
+            if (saveData.globalCubitStatistic == null) {
+                throw new InvalidObjectException("SaveData was missing GlobalCubitStatistics.");
+            }
+
+            playerProfileManager = saveData.playerProfileManager;
+            globalCubitStatistic = saveData.globalCubitStatistic;
+
+            playerProfileManager.repairProfiles();
+            globalCubitStatistic.repair();
+
+            cubitListener = new InitializePlayersListener(plugin);
+            shouldSaveGameData = true;
+
+            return true;
+        } catch (Exception e) {
+            plugin.getLogger().severe("Loading game data failed. Save disabled to avoid overwriting the existing file.");
+            shouldSaveGameData = false;
+            e.printStackTrace();
+
+            return false;
+        }
+    }
+
+    public void runScheduledTasks() {
         new WolfTeleportRadius(plugin).runTaskTimer(plugin, 0L, 20L);
 
-        // Run animations
-        Bukkit.getScheduler().scheduleSyncRepeatingTask(plugin, () -> new Animator(plugin).runGlobalAnimation(), 0L, 2L);
+        Bukkit.getScheduler().scheduleSyncRepeatingTask(
+                plugin,
+                () -> new Animator(plugin).runGlobalAnimation(),
+                0L,
+                2L
+        );
 
         new PotionDurationTask(plugin).runTaskTimer(plugin, 20L, 20L);
+        new CubitIdleEmoteTask(plugin).runTaskTimer(plugin, 100L, 100L);
+
+        HourlyShopStockRefreshTask.schedule(plugin);
     }
 
-    private boolean hasSaveFile(){
+    private boolean hasSaveFile() {
         return Files.exists(getSaveFile().toPath());
     }
 
-    private File getSaveFile(){
-        return new File(plugin.getDataFolder() + "/save.dat");
+    private File getSaveFile() {
+        return new File(plugin.getDataFolder(), "SavedData");
     }
 
-    public void saveGameData(){
-        if (!shouldSaveGameData){
-            return;
+    public boolean saveGameData() {
+        if (!shouldSaveGameData) {
+            return false;
         }
-        plugin.getLogger().info("Saving Game");
+
+        if (playerProfileManager == null || globalCubitStatistic == null) {
+            plugin.getLogger().warning("Skipped saving Cubits data because managers were not loaded.");
+            return false;
+        }
+
+        File saveFile = getSaveFile();
+        File saveFolder = saveFile.getParentFile();
+        File tempFile = new File(saveFolder, saveFile.getName() + ".tmp");
+
+        if (!saveFolder.exists() && !saveFolder.mkdirs()) {
+            plugin.getLogger().severe("Could not create save folder: " + saveFolder.getAbsolutePath());
+            return false;
+        }
+
+        playerProfileManager.repairProfiles();
+        globalCubitStatistic.repair();
+
         SaveData saveData = new SaveData();
         saveData.playerProfileManager = playerProfileManager;
         saveData.globalCubitStatistic = globalCubitStatistic;
-        try {
-            FileOutputStream fileOutputSteam = new FileOutputStream(getSaveFile());
-            ObjectOutputStream objectOutputStream = new ObjectOutputStream(fileOutputSteam);
-            objectOutputStream.writeObject(saveData);
-            fileOutputSteam.close();
-            objectOutputStream.close();
-            plugin.getLogger().info("File Saved");
-        }
-        catch (Exception e) {
+
+        try (ObjectOutputStream out = new ObjectOutputStream(new FileOutputStream(tempFile))) {
+            out.writeObject(saveData);
+        } catch (Exception e) {
+            plugin.getLogger().severe("Saving Cubits data failed. Existing save was not replaced.");
             e.printStackTrace();
-            plugin.getLogger().severe("Saving game data failed ...");
+
+            deleteTempFileQuietly(tempFile);
+            return false;
+        }
+
+        try {
+            Files.move(
+                    tempFile.toPath(),
+                    saveFile.toPath(),
+                    StandardCopyOption.REPLACE_EXISTING,
+                    StandardCopyOption.ATOMIC_MOVE
+            );
+
+            return true;
+        } catch (AtomicMoveNotSupportedException ignored) {
+            try {
+                Files.move(
+                        tempFile.toPath(),
+                        saveFile.toPath(),
+                        StandardCopyOption.REPLACE_EXISTING
+                );
+
+                return true;
+            } catch (IOException e) {
+                plugin.getLogger().severe("Could not replace Cubits save file.");
+                e.printStackTrace();
+
+                deleteTempFileQuietly(tempFile);
+                return false;
+            }
+        } catch (IOException e) {
+            plugin.getLogger().severe("Could not replace Cubits save file.");
+            e.printStackTrace();
+
+            deleteTempFileQuietly(tempFile);
+            return false;
         }
     }
 
-    private void loadSaveFile(){
-        plugin.getLogger().info("Loading Save Data");
-        try {
-            FileInputStream fileInputStream = new FileInputStream(getSaveFile());
-            ObjectInputStream objectInputStream = new ObjectInputStream(fileInputStream);
-            SaveData saveData = (SaveData) objectInputStream.readObject();
-            playerProfileManager = saveData.playerProfileManager;
-            globalCubitStatistic = saveData.globalCubitStatistic;
-            cubitListener = new InitializePlayersListener(plugin);
-            shouldSaveGameData = true;
+    private void createTimestampedBackup(String reason) {
+        File saveFile = getSaveFile();
+
+        if (!saveFile.exists()) {
+            plugin.getLogger().warning("Could not create backup because the save file does not exist yet.");
+            return;
         }
-        catch(Exception e) {
-            plugin.getLogger().severe("Loading game data failed ...");
-            shouldSaveGameData = false;
+
+        File backupFolder = new File(plugin.getDataFolder(), "backups");
+
+        if (!backupFolder.exists() && !backupFolder.mkdirs()) {
+            plugin.getLogger().severe("Could not create backup folder: " + backupFolder.getAbsolutePath());
+            return;
+        }
+
+        String safeReason = reason == null || reason.isBlank()
+                ? "backup"
+                : reason.replaceAll("[^a-zA-Z0-9_-]", "_");
+
+        String timestamp = LocalDateTime.now().format(
+                DateTimeFormatter.ofPattern("yyyy-MM-dd_HH-mm-ss-SSS")
+        );
+
+        File backupFile = new File(
+                backupFolder,
+                "SavedData-" + timestamp + "-" + safeReason + ".bak"
+        );
+
+        try {
+            Files.copy(
+                    saveFile.toPath(),
+                    backupFile.toPath(),
+                    StandardCopyOption.COPY_ATTRIBUTES
+            );
+
+            plugin.getLogger().info("Created Cubits save backup: " + backupFile.getName());
+        } catch (IOException e) {
+            plugin.getLogger().severe("Could not create Cubits save backup.");
             e.printStackTrace();
-            Bukkit.getPluginManager().disablePlugin(plugin);
+        }
+    }
+
+    private void deleteTempFileQuietly(File tempFile) {
+        if (tempFile == null) {
+            return;
+        }
+
+        try {
+            Files.deleteIfExists(tempFile.toPath());
+        } catch (IOException ignored) {
+            // Nothing else to do here. The next save can overwrite this temp file.
         }
     }
 

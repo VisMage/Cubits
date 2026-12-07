@@ -3,7 +3,7 @@ package me.josh.cubits.lootbox;
 import me.josh.cubits.playerdata.PlayerProfile;
 
 public interface LootboxEntry {
+    void obtain(PlayerProfile profile);
 
-    void obtain(PlayerProfile playerProfile);
-
+    String getRewardName();
 }

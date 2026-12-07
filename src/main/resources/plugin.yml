@@ -1,7 +1,7 @@
 name: Cubits
 main: me.josh.cubits.Main
 version: 1.0
-description: Cubits 2.0
+description: Cubits
 api-version: 1.21
 author: Vis_Mage
 
@@ -12,3 +12,10 @@ commands:
   starttreasuretracking:
     description: Starts the Treasure Tracking minigame.
     usage: /starttreasuretracking
+permissions:
+  cubits.admin:
+    description: Allows use of Cubits admin commands.
+    default: op
+  cubits.debug:
+    description: Allows use of Cubits debug commands.
+    default: op

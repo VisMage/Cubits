@@ -69,6 +69,9 @@ public class CubitDatabase {
         CubitBaseDatabase.add(CubitBase.GOOBER);
         CubitBaseDatabase.add(CubitBase.GOOBER_GARDEN);
         CubitBaseDatabase.add(CubitBase.GOOBER_HONEY);
+        CubitBaseDatabase.add(CubitBase.GOOBER_PARTY);
+        CubitBaseDatabase.add(CubitBase.GOOBER_GRACEFUL);
+        CubitBaseDatabase.add(CubitBase.GOOBER_CAPTAIN);
 
         CubitBaseDatabase.add(CubitBase.ROOTLING_OAK);
         CubitBaseDatabase.add(CubitBase.ROOTLING_BIRCH);
@@ -128,6 +131,8 @@ public class CubitDatabase {
         CubitBaseDatabase.add(CubitBase.FLUFFLE_CREAM);
 
         CubitBaseDatabase.add(CubitBase.MIMIC_CHEST);
+        CubitBaseDatabase.add(CubitBase.MIMIC_CHEST_COPPER);
+        CubitBaseDatabase.add(CubitBase.MIMIC_CHEST_COPPER_WEATHERED);
 
         CubitBaseDatabase.add(CubitBase.SHELLY);
         CubitBaseDatabase.add(CubitBase.SHELLY_RUSTIC);
@@ -137,19 +142,26 @@ public class CubitDatabase {
         CubitBaseDatabase.add(CubitBase.SHELLY_VANILLA);
         CubitBaseDatabase.add(CubitBase.SHELLY_COCOA);
 
+        CubitBaseDatabase.add(CubitBase.POTTARI_DUSTY);
+        CubitBaseDatabase.add(CubitBase.POTTARI_VERDANT);
+        CubitBaseDatabase.add(CubitBase.POTTARI_TIDE);
+        CubitBaseDatabase.add(CubitBase.POTTARI_MOSAIC);
+
+        CubitBaseDatabase.add(CubitBase.BUDLET_TURNIP);
+        CubitBaseDatabase.add(CubitBase.BUDLET_ORNATE);
+
         CubitBaseDatabase.add(CubitBase.CREEPER_BABY);
         CubitBaseDatabase.add(CubitBase.BLAZE_CRYSTAL);
         CubitBaseDatabase.add(CubitBase.TURTLE);
         CubitBaseDatabase.add(CubitBase.PHOENIX);
         CubitBaseDatabase.add(CubitBase.WARDEN);
         CubitBaseDatabase.add(CubitBase.ROCK);
+        CubitBaseDatabase.add(CubitBase.BUFORD_BABY);
 
 
         CubitBaseDatabase.add(CubitBase.BUU);
         //CubitBaseDatabase.add(CubitBase.IRIS_DARK);
         //CubitBaseDatabase.add(CubitBase.IRIS_CRIMSON);
-
-        CubitBaseDatabase.add(CubitBase.GOOBER_PARTY);
 
 //        CubitBaseDatabase.add(CubitBase.AXIE_JOLLY);
 //        CubitBaseDatabase.add(CubitBase.SLIME_JOLLY);
@@ -170,6 +182,8 @@ public class CubitDatabase {
         StatBoostItemDatabase.add(ItemBase.MULCHBERRY);
         StatBoostItemDatabase.add(ItemBase.WYNDBERRY);
         StatBoostItemDatabase.add(ItemBase.COBBLE_CRUNCHIES);
+        StatBoostItemDatabase.add(ItemBase.ORE_CRUNCHIES);
+        StatBoostItemDatabase.add(ItemBase.GEM_BERRY);
         StatBoostItemDatabase.add(ItemBase.SUKISUKI_FRUIT);
         StatBoostItemDatabase.add(ItemBase.PRETZEL);
         StatBoostItemDatabase.add(ItemBase.HEARTY_TURNIP);
@@ -184,6 +198,7 @@ public class CubitDatabase {
         StatBoostItemDatabase.add(ItemBase.DEEPSEA_SUSHI);
         StatBoostItemDatabase.add(ItemBase.MILK);
         StatBoostItemDatabase.add(ItemBase.CHOCOLATE_MILK);
+        StatBoostItemDatabase.add(ItemBase.ELDER_BERRY);
         StatBoostItemDatabase.add(ItemBase.SUGAR_COOKIE);
         StatBoostItemDatabase.add(ItemBase.CLOVER_COOKIE);
         StatBoostItemDatabase.add(ItemBase.CONFETTI_COOKIE);
@@ -214,6 +229,7 @@ public class CubitDatabase {
         DummyItemDatabase.add(ItemBase.KEY_MOSSY);
         DummyItemDatabase.add(ItemBase.KEY_DUSTY);
         DummyItemDatabase.add(ItemBase.KEY_ICY);
+        DummyItemDatabase.add(ItemBase.KEY_PIRATE);
 
 
         DummyItemDatabase.add(ItemBase.WHEAT);
@@ -250,7 +266,9 @@ public class CubitDatabase {
         DummyItemDatabase.add(ItemBase.LEEK);
         DummyItemDatabase.add(ItemBase.GINGER);
         DummyItemDatabase.add(ItemBase.SUGARPOP_BUD);
+        DummyItemDatabase.add(ItemBase.HONEYCOMB);
         DummyItemDatabase.add(ItemBase.TRUFFLE);
+        DummyItemDatabase.add(ItemBase.WILD_BEANS);
         DummyItemDatabase.add(ItemBase.SEAWEED);
 
         // Alchemy Items
@@ -270,10 +288,69 @@ public class CubitDatabase {
         DummyItemDatabase.add(ItemBase.FISH_SHROOMA_RED);
         DummyItemDatabase.add(ItemBase.FISH_SHROOMA_BROWN);
 
+        DummyItemDatabase.add(ItemBase.FISH_BATFISH);
+        DummyItemDatabase.add(ItemBase.FISH_CATFISH);
+        DummyItemDatabase.add(ItemBase.FISH_BEASTFIN);
+        DummyItemDatabase.add(ItemBase.FISH_TETRAMINO);
+        DummyItemDatabase.add(ItemBase.FISH_SNAD);
+        DummyItemDatabase.add(ItemBase.FISH_SANDSNAPPER);
+        DummyItemDatabase.add(ItemBase.FISH_CROWNFISH);
+        DummyItemDatabase.add(ItemBase.FISH_BLOBFISH);
+        DummyItemDatabase.add(ItemBase.FISH_FLYING_MAKKO);
+        DummyItemDatabase.add(ItemBase.FISH_ABYSS_SNAPPER);
+        DummyItemDatabase.add(ItemBase.FISH_VOID_SQUID);
+        DummyItemDatabase.add(ItemBase.FISH_PHOENIX_FISH);
+        DummyItemDatabase.add(ItemBase.FISH_COMMON_BLUBHORSE);
+        DummyItemDatabase.add(ItemBase.FISH_PETITE_BLUBHORSE);
+        DummyItemDatabase.add(ItemBase.FISH_TIDAL_SHELLFISH);
+
+
+
+
+
 
         // Fishing Bait
         DummyItemDatabase.add(ItemBase.BAIT_DEEPSEA);
         DummyItemDatabase.add(ItemBase.BAIT_TROPICAL);
+
+
+        // Pottari Shards
+        DummyItemDatabase.add(ItemBase.SHARD_DUSTY);
+        DummyItemDatabase.add(ItemBase.SHARD_VERDANT);
+        DummyItemDatabase.add(ItemBase.SHARD_TIDE);
+        DummyItemDatabase.add(ItemBase.MAGIC_CLAY);
+
+
+        // Sigilstones
+        DummyItemDatabase.add(ItemBase.SIGILSTONE_AXIE_CRYSTAL);
+        DummyItemDatabase.add(ItemBase.SIGILSTONE_BLAZE_CRYSTAL);
+
+
+        // Recipe Books
+        DummyItemDatabase.add(ItemBase.ALCHEMY_BOOK1);
+        DummyItemDatabase.add(ItemBase.SCROLL_CHEF_POTION);
+        DummyItemDatabase.add(ItemBase.SCROLL_CRUSADER_POTION);
+        DummyItemDatabase.add(ItemBase.SCROLL_MIDUS_POTION);
+
+
+        // ENCHANTS
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUCKY1);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUCKY2);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUCKY3);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUCKY4);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUCKY5);
+
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_COINS1);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_TREASURE_HUNTER1);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_LUMBERJACK1);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_POWER_MINER1);
+
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_SHINY_HUNTER);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_HUGE_HUNTER);
+
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_PLUNDER1);
+        DummyItemDatabase.add(ItemBase.SPELLBOOK_GRACEFUL);
+
 
 
 
@@ -394,6 +471,15 @@ public class CubitDatabase {
     }
 
     public static ItemBase getHeldItem(String identifier) {
+
+        if (identifier == null || identifier.isBlank()) {
+            return null;
+        }
+
+        if (identifier.equalsIgnoreCase("NONE")) {
+            return ItemBase.NONE;
+        }
+
         for(ItemBase base : HeldItemDatabase) {
             if(base.getIdentifier().toLowerCase().equals(identifier.toLowerCase())){
                 return base;
@@ -473,12 +559,22 @@ public class CubitDatabase {
     }
 
     public static ItemBase getAllItem(String identifier) {
+
+        if (identifier == null || identifier.isBlank()) {
+            return null;
+        }
+
+        if (identifier.equalsIgnoreCase("NONE")) {
+            return ItemBase.NONE;
+        }
+
         for(ItemBase base : AllItemDatabase) {
             if(base.getIdentifier().toLowerCase().equals(identifier.toLowerCase())){
                 return base;
             }
 
         }
+
         System.out.println("Unable to find ItemBase with identifier " + identifier);
         return null;
 

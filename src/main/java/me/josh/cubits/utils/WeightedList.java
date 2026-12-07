@@ -38,6 +38,7 @@ public class WeightedList<T> {
 
         return value;
     }
+
     private Pair<T, Integer> getWeightedValueAndIndex(List<WeightedEntry<T>> weightedList) {
         Integer index = null;
         int totalWeight = 0;

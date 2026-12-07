@@ -2,7 +2,7 @@ package me.josh.cubits.listeners;
 
 import me.josh.cubits.Main;
 import me.josh.cubits.commands.MenuCommand;
-import me.josh.cubits.commands.SummeryCommand;
+import me.josh.cubits.commands.SummaryCommand;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.utils.SoundUtil;
 import org.bukkit.Material;
@@ -48,11 +48,11 @@ public class PlayerStatMenuListener implements Listener {
             return;
         }else if (e.getCurrentItem().getType().equals(Material.PLAYER_HEAD)){
             if(playerProfile.getActiveCubitEntity().getCubit() != null) {
-                new SummeryCommand().executeCommand(plugin, p, new String[]{"1"});
+                new SummaryCommand().executeCommand(plugin, p, new String[]{"1"});
             }
         }else if (e.getCurrentItem().getType().equals(Material.BARRIER)){
             new MenuCommand().executeCommand(plugin, p, new String[]{"0"});
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             //p.closeInventory();
         }else if (e.getCurrentItem().getType().equals(Material.GRAY_DYE)){
             return;

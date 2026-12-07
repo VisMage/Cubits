@@ -59,6 +59,8 @@ public abstract class CubitGui {
                 ChatColor.LIGHT_PURPLE + "Fishing Tokens: " + ChatColor.WHITE + playerProfile.getMiniGameTokens().get(MiniGameToken.FISHING),
                 ChatColor.LIGHT_PURPLE + "Mythic Tokens: " + ChatColor.WHITE + playerProfile.getMiniGameTokens().get(MiniGameToken.MYTHIC),
                 ChatColor.LIGHT_PURPLE + "Slayer Tokens: " + ChatColor.WHITE + playerProfile.getMiniGameTokens().get(MiniGameToken.SLAYER_TOKENS),
+                ChatColor.LIGHT_PURPLE + "Graceful Tokens: " + ChatColor.WHITE + playerProfile.getMiniGameTokens().get(MiniGameToken.GRACEFUL),
+
                 ChatColor.LIGHT_PURPLE + "Essence: " + ChatColor.WHITE + playerProfile.getMiniGameTokens().get(MiniGameToken.ESSENCE),
                 ChatColor.LIGHT_PURPLE + "Shiny Charms: " + ChatColor.WHITE + playerProfile.getPlayerVariables().get(PlayerVariables.SHINY_CHARMS) + "/" + plugin.shinyCharmTotal
 

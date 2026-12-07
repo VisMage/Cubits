@@ -88,34 +88,34 @@ public class BagPotionListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.CLOCK)) {
 
             if(!playerProfile.containsCubitItem(item.getId1())){
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                 return;
             }
 
             if(item.getAmount2() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId2())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount3() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId3())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount4() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId4())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount5() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId5())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
@@ -151,12 +151,12 @@ public class BagPotionListener implements Listener {
                 }
             }
 
-            SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
             return;
 
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             new BagCategoryCommand().executeCommand(plugin, p, new String[]{"0"});
             //p.closeInventory();
         }

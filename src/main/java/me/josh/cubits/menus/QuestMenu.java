@@ -1,6 +1,7 @@
 package me.josh.cubits.menus;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.items.ItemBase;
 import me.josh.cubits.menus.shopkeepers.CubitGui;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.playerdata.PlayerVariables;
@@ -100,7 +101,30 @@ public class QuestMenu extends CubitGui {
 
         QUEST5 = new ItemStack(Material.CLOCK, 1);
         ItemMeta potions_meta = QUEST5.getItemMeta();
-        potions_meta.setDisplayName("Daily Collection Task");
+        potions_meta.setDisplayName("Fishing Task");
+        loreInt1 = playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_AMOUNT);
+        loreInt2 = playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT);
+        ItemBase questFish = playerProfile.getQuestFish();
+
+
+        String fishingTaskName = questFish == null
+                ? "No Active Task"
+                : questFish.getName();
+
+        lore1 = fishingTaskName;
+
+        potions_meta.setLore(Arrays.asList(
+                ChatColor.LIGHT_PURPLE + fishingTaskName,
+                ChatColor.WHITE + "Progress: " + loreInt1 + "/" + loreInt2
+        ));
+
+        if(questFish != null){
+            potions_meta.setLore(Arrays.asList(ChatColor.LIGHT_PURPLE + lore1, ChatColor.WHITE + "" + ChatColor.WHITE + loreInt1 + "/" + loreInt2));
+        }else{
+            potions_meta.setLore(Arrays.asList(ChatColor.LIGHT_PURPLE + "No active task"));
+
+        }
+
         potions_meta.setCustomModelData(10105);
         QUEST5.setItemMeta(potions_meta);
 

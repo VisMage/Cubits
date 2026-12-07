@@ -1,6 +1,8 @@
 package me.josh.cubits.treasuretracker;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.lootbox.Lootbox;
+import me.josh.cubits.lootbox.LootboxEntry;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.playerdata.PlayerVariables;
 import org.bukkit.Bukkit;
@@ -398,58 +400,43 @@ public final class TreasureTrackingManager implements Listener, CommandExecutor 
                 player.getLocation(),
                 Sound.ENTITY_EXPERIENCE_ORB_PICKUP,
                 SoundCategory.PLAYERS,
-                1.0f,
-                1.3f
+                1.0F,
+                1.3F
         );
 
-        // 3/4 chance to continue.
-        // 1/4 chance to end with congratulations.
+        PlayerProfile profile = plugin.getPlayerProfileManager()
+                .getProfileOf(player.getUniqueId());
 
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+        if (profile == null) {
+            player.sendMessage(ChatColor.RED + "Your player profile could not be found.");
+            return;
+        }
 
-        if (playerProfile.getTreasureTrackerStep() == 5) {
-            player.sendMessage(ChatColor.GOLD + "Congratulations! You completed the treasure trail!");
-            playerProfile.setTreasureTrackerStep(0);
-            playerProfile.addPlayerVariables(PlayerVariables.TREASURE_TRACKER_COMPLETED, 1);
-            player.playSound(
-                    player.getLocation(),
-                    Sound.BLOCK_BEACON_POWER_SELECT,
-                    SoundCategory.PLAYERS,
-                    1.0f,
-                    1.7f
+        if (profile.getTreasureTrackerStep() == 5) {
+            completeTreasureSequence(player, profile, 1.7F);
+            return;
+        }
+
+        boolean shouldContinueSequence =
+                random.nextInt(4) < 3 || profile.getTreasureTrackerStep() < 2;
+
+        if (shouldContinueSequence) {
+            profile.setTreasureTrackerStep(profile.getTreasureTrackerStep() + 1);
+
+            boolean assignedNewTreasure = assignNewTreasure(
+                    player,
+                    activeTreasure.treasure().tag(),
+                    false
             );
-        } else if (random.nextInt(4) < 3 || playerProfile.getTreasureTrackerStep() < 2) {
-                playerProfile.setTreasureTrackerStep(playerProfile.getTreasureTrackerStep() + 1);
-                boolean startedNewTreasure = assignNewTreasure(
-                        player,
-                        activeTreasure.treasure().tag(),
-                        false
-                );
 
-                if (!startedNewTreasure) {
-                    player.sendMessage(ChatColor.GOLD + "No more treasures are available. Congratulations!");
-                    playerProfile.setTreasureTrackerStep(0);
-                    playerProfile.addPlayerVariables(PlayerVariables.TREASURE_TRACKER_COMPLETED, 1);
-                    player.playSound(
-                            player.getLocation(),
-                            Sound.BLOCK_BEACON_POWER_SELECT,
-                            SoundCategory.PLAYERS,
-                            1.0f,
-                            1.5f
-                    );
-                }
-            } else {
-                player.sendMessage(ChatColor.GOLD + "Congratulations! You completed the treasure trail!");
-                playerProfile.setTreasureTrackerStep(0);
-            playerProfile.addPlayerVariables(PlayerVariables.TREASURE_TRACKER_COMPLETED, 1);
-                player.playSound(
-                        player.getLocation(),
-                        Sound.BLOCK_BEACON_POWER_SELECT,
-                        SoundCategory.PLAYERS,
-                        1.0f,
-                        1.7f
-                );
+            if (!assignedNewTreasure) {
+                completeTreasureSequence(player, profile, 1.5F);
             }
+
+            return;
+        }
+
+        completeTreasureSequence(player, profile, 1.7F);
 
 
 
@@ -592,13 +579,7 @@ public final class TreasureTrackingManager implements Listener, CommandExecutor 
         return String.format(Locale.US, "%.1f", distance);
     }
 
-    /**
-     * Optional command hook.
-     *
-     * This only works if your plugin.yml contains the starttreasuretracking command.
-     * If you do not want this command, remove "implements CommandExecutor",
-     * remove enable()'s command registration, and remove this method.
-     */
+
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!(sender instanceof Player player)) {
@@ -608,6 +589,74 @@ public final class TreasureTrackingManager implements Listener, CommandExecutor 
 
         startTreasureTracking(player);
         return true;
+    }
+
+    private void completeTreasureSequence(Player player, PlayerProfile profile, float pitch) {
+        if (player == null || profile == null) {
+            return;
+        }
+
+        player.sendMessage(ChatColor.GOLD + "Treasure sequence complete!");
+
+        profile.setTreasureTrackerStep(0);
+        profile.addPlayerVariables(PlayerVariables.TREASURE_TRACKER_COMPLETED, 1);
+
+        player.playSound(
+                player.getLocation(),
+                Sound.BLOCK_BEACON_POWER_SELECT,
+                SoundCategory.PLAYERS,
+                1.0F,
+                pitch
+        );
+
+        giveTreasureCompletionReward(player, profile);
+
+        player.getWorld().spawnParticle(
+                Particle.TOTEM_OF_UNDYING,
+                player.getLocation().add(0.0D, 1.0D, 0.0D),
+                45,
+                0.6D,
+                0.8D,
+                0.6D,
+                0.05D
+        );
+    }
+
+    private void giveTreasureCompletionReward(Player player, PlayerProfile profile) {
+        if (player == null || profile == null) {
+            return;
+        }
+
+        if (Lootbox.TREASURE_LOOTBOX == null
+                || Lootbox.TREASURE_LOOTBOX.getWeightedLootboxEnteries() == null) {
+            player.sendMessage(ChatColor.RED + "Treasure reward table is not loaded.");
+            return;
+        }
+
+        Object rolledReward = Lootbox.TREASURE_LOOTBOX
+                .getWeightedLootboxEnteries()
+                .getWeightedValue();
+
+        if (!(rolledReward instanceof LootboxEntry reward)) {
+            player.sendMessage(ChatColor.RED + "Treasure reward could not be rolled.");
+            return;
+        }
+
+        reward.obtain(profile);
+
+        player.sendMessage(
+                ChatColor.GOLD + "Treasure reward: "
+                        + ChatColor.WHITE + reward.getRewardName()
+                        + ChatColor.GOLD + "!"
+        );
+
+        player.playSound(
+                player.getLocation(),
+                Sound.UI_TOAST_CHALLENGE_COMPLETE,
+                SoundCategory.PLAYERS,
+                1.0F,
+                1.2F
+        );
     }
 
     private record Treasure(String tag, String hint) {

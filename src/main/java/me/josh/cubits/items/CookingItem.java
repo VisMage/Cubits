@@ -3,6 +3,8 @@ package me.josh.cubits.items;
 import me.josh.cubits.cubitdata.Cubit;
 import me.josh.cubits.cubitdata.CubitStat;
 import me.josh.cubits.playerdata.PlayerProfile;
+import me.josh.cubits.potions.PotionEffectManager;
+import org.bukkit.entity.Player;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -42,10 +44,29 @@ public class CookingItem extends ItemBase{
     }
 
     @Override
-    public void OnConsume(Cubit cubit, PlayerProfile playerProfile) {
-        //System.out.println("Error - Cooking Item was consumed!");
-        for(Map.Entry<CubitStat, Integer> statEntry : boostStats.entrySet()) {
-            cubit.addStat(statEntry.getKey(), statEntry.getValue());
+    public void OnConsume(Cubit cubit, PlayerProfile profile) {
+        OnConsume(cubit, profile, null);
+    }
+
+    public void OnConsume(Cubit cubit, PlayerProfile profile, Player player) {
+        if (cubit == null || boostStats == null || boostStats.isEmpty()) {
+            return;
+        }
+
+        int multiplier = PotionEffectManager.getChefStatExpMultiplier(player, profile);
+
+        for (Map.Entry<CubitStat, Integer> entry : boostStats.entrySet()) {
+            if (entry.getKey() == null || entry.getValue() == null) {
+                continue;
+            }
+
+            int amount = Math.max(0, entry.getValue()) * multiplier;
+
+            if (amount <= 0) {
+                continue;
+            }
+
+            cubit.addStat(entry.getKey(), amount);
         }
     }
 

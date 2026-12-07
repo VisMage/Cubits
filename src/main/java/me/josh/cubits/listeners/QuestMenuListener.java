@@ -46,10 +46,10 @@ public class QuestMenuListener implements Listener {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.STRUCTURE_VOID)) {
             //Add quest claiming
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.UI_BUTTON_CLICK, 1, 1);
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
             new MenuCommand().executeCommand(plugin, p, new String[]{"0"});
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             //p.closeInventory();
         }
 

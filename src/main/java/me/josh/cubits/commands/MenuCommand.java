@@ -3,6 +3,7 @@ package me.josh.cubits.commands;
 import me.josh.cubits.Main;
 import me.josh.cubits.cubitdata.CreateCubitHead;
 import me.josh.cubits.cubitdata.Cubit;
+import me.josh.cubits.menus.EnchantMenu;
 import me.josh.cubits.menus.shopkeepers.CubitGui;
 import me.josh.cubits.playerdata.MiniGameToken;
 import me.josh.cubits.playerdata.PlayerProfile;
@@ -187,7 +188,8 @@ public class MenuCommand extends CubitGui implements SubCommand{
         gui.setItem(15, achievements);
         gui.setItem(21, leaderboard);
         gui.setItem(22, glossary);
-        gui.setItem(23, options);
+        //gui.setItem(23, options);
+        gui.setItem(23, EnchantMenu.createPetMenuIcon(plugin));
         //gui.setItem(27, wallet);
         gui.setItem(31, back);
         //gui.setItem(35, item10); // Dummy --- Item

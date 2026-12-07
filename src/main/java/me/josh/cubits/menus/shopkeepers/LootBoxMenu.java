@@ -3,11 +3,9 @@ package me.josh.cubits.menus.shopkeepers;
 import me.josh.cubits.Main;
 import me.josh.cubits.items.CubitItemStack;
 import me.josh.cubits.items.ItemBase;
+import me.josh.cubits.lootbox.LootboxOpeningManager;
 import me.josh.cubits.playerdata.PlayerProfile;
-import org.bukkit.Bukkit;
-import org.bukkit.ChatColor;
-import org.bukkit.Material;
-import org.bukkit.NamespacedKey;
+import org.bukkit.*;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
@@ -25,6 +23,13 @@ public class LootBoxMenu extends CubitGui {
     }
 
     public static void OpenLootBoxMenu(Main plugin, Player p) {
+
+        if (LootboxOpeningManager.isOpening(p)) {
+            p.sendMessage(ChatColor.RED + "Your lootbox is still opening!");
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 1.0F, 1.0F);
+            return;
+        }
+
         // Set Variables
         PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(p.getUniqueId());
 
@@ -40,6 +45,7 @@ public class LootBoxMenu extends CubitGui {
         gui.setItem(10, getLootBoxKeyItem(plugin, playerProfile, ItemBase.KEY_MOSSY));
         gui.setItem(11, getLootBoxKeyItem(plugin, playerProfile, ItemBase.KEY_DUSTY));
         gui.setItem(12, getLootBoxKeyItem(plugin, playerProfile, ItemBase.KEY_ICY));
+        gui.setItem(13, getLootBoxKeyItem(plugin, playerProfile, ItemBase.KEY_PIRATE));
 
         p.openInventory(gui);
     }

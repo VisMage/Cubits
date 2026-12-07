@@ -49,7 +49,7 @@ public class FishingUpgradeMenuListener implements Listener {
             customModelDataValue = 0;
         }
 
-        int tokens = playerProfile.getMiniGameTokens().get(MiniGameToken.FISHING_TOKENS);
+        int tokens = playerProfile.getMiniGameTokens().get(MiniGameToken.FISHING);
 
         // Check for individual item types, CustomModelData, or Item Name
 
@@ -59,38 +59,38 @@ public class FishingUpgradeMenuListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.WIND_CHARGE)) {
             if (playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT) == 0 || tokens < 10) {
                 // No task, or cannot afford the upgrade
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else if(playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_AMOUNT) < playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT)){
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 10);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 10);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_REWARD, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_AMOUNT, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_ORIGINAL_AMOUNT, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_STREAK, 0);
-                SlayerTask.getRandomEntry(plugin, p);
+                FishingTask.getRandomEntry(plugin, p);
             }else{
                 // Task is already ready to claim, prevent skipping
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }
             FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
 
         } else if (e.getCurrentItem().getType().equals(Material.DIAMOND)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_GEM_FINDER) || tokens < 20) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 20);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 20);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_GEM_FINDER, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.EMERALD)) {
             if (tokens < 5) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 5);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 5);
                 playerProfile.addPlayerVariables(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT, playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_ORIGINAL_AMOUNT) / 2);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
@@ -98,81 +98,81 @@ public class FishingUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.PRISMARINE_SHARD)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_DRESSED_SPINNER) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 30);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_DRESSED_SPINNER, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.CHEST)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 30);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.NETHERITE_SCRAP)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_TITANIUM_LURE) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 30);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_TITANIUM_LURE, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.GOLD_INGOT)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_PRESERVE_LURE) || tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 50);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_PRESERVE_LURE, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.SALMON_BUCKET)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_DOUBLE_HAUL)|| tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 50);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_DOUBLE_HAUL, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.KELP)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_SCAVANGER) || tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 50);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_SCAVANGER, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.PUFFERFISH)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_FISHING_FRENZY) || tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 50);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.FISHING_UPGRADE_FISHING_FRENZY, true);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.IRON_BARS)) {
             if (tokens < 20 || playerProfile.getQuestFishBlocked() == null) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.setQuestFishBlocked(playerProfile.getQuestFish());
-                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING_TOKENS, 10);
+                playerProfile.removeMiniGameTokens(MiniGameToken.FISHING, 10);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_REWARD, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_AMOUNT, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT, 0);
@@ -184,15 +184,15 @@ public class FishingUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.IRON_INGOT)) {
             if (playerProfile.getQuestFishBlocked() == null) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                playerProfile.setSlayerBlock(null);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                playerProfile.setQuestFishBlocked(null);
                 FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             p.closeInventory();
         }
 

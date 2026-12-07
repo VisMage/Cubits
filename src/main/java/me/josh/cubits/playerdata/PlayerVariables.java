@@ -6,6 +6,8 @@ public enum PlayerVariables {
     SHINY_CHARMS,
     MUSHROOMS_FOUND,
     IF_STARTER,
+    OBTAINED_CUBITS,
+    ENCHANT_SLOTS,
 
 
     STAT_FARMING,

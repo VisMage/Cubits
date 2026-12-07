@@ -1,5 +1,6 @@
 package me.josh.cubits.items;
 
+import me.josh.cubits.Main;
 import me.josh.cubits.cubitdata.CubitDatabase;
 
 import java.io.*;
@@ -17,15 +18,25 @@ public class CubitItemStack implements Serializable {
 
     // Serialization Methods
     @Serial
-    private void writeObject(ObjectOutputStream oos) throws IOException {
-        oos.defaultWriteObject();
-        oos.writeUTF(itemBase.getIdentifier());
+    private void readObject(ObjectInputStream in)
+            throws IOException, ClassNotFoundException {
+        in.defaultReadObject();
+
+        String identifier = in.readUTF();
+        itemBase = CubitDatabase.getAllItem(identifier);
+
+        if (itemBase == null) {
+            Main.getInstance().getLogger().warning(
+                    "Unknown saved item '" + identifier + "'. Removing that stack."
+            );
+
+            amount = 0;
+        }
     }
 
-    @Serial
-    private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
-        ois.defaultReadObject();
-        itemBase = CubitDatabase.getAllItem(ois.readUTF());
+    private void writeObject(ObjectOutputStream out) throws IOException {
+        out.defaultWriteObject();
+        out.writeUTF(itemBase == null ? "" : itemBase.getIdentifier());
     }
 
     public ItemBase getItemBase() {

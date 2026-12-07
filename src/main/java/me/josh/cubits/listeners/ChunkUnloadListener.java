@@ -1,15 +1,15 @@
 package me.josh.cubits.listeners;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.cubitentity.CubitEntity;
 import me.josh.cubits.playerdata.PlayerProfile;
 import org.bukkit.Bukkit;
-import org.bukkit.NamespacedKey;
+import org.bukkit.Chunk;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.world.ChunkUnloadEvent;
-import org.bukkit.persistence.PersistentDataType;
 
 public class ChunkUnloadListener implements Listener {
     private final Main plugin;
@@ -19,32 +19,65 @@ public class ChunkUnloadListener implements Listener {
     }
 
     @EventHandler
-    public void onChunkUnload(ChunkUnloadEvent ev) {
-
-        for(Player player : Bukkit.getServer().getOnlinePlayers()){
-            PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-            if(playerProfile != null && playerProfile.getActiveCubitEntity().getCubit() != null){
-                //System.out.println(playerProfile.getActiveCubit().getWolf().getLocation());
-
-                Wolf wolf = playerProfile.getActiveCubitEntity().getWolf();
-                if(wolf == null) {return;}
-                if (wolf.isTamed() && wolf.getOwner() == player && wolf.getPersistentDataContainer().has(new NamespacedKey(plugin, "cubitUUID"), PersistentDataType.STRING)) {
-                    double distance = wolf.getLocation().distance(player.getLocation());
-                    if (distance > 80.0) {
-                        System.out.println(player.getDisplayName() + "'s Cubit is too far away, it has been re-equipped!");
-                        playerProfile.getActiveCubitEntity().EquipCubit(plugin, player, playerProfile.getActiveCubitEntity().getCubit());
-                    }
-                }
-
-
-            }
+    public void onChunkUnload(ChunkUnloadEvent event) {
+        if (plugin.getPlayerProfileManager() == null) {
+            return;
         }
 
+        Chunk unloadingChunk = event.getChunk();
 
+        for (Player player : Bukkit.getOnlinePlayers()) {
+            PlayerProfile profile =
+                    plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
 
+            if (profile == null) {
+                continue;
+            }
 
+            CubitEntity activeCubitEntity = profile.getActiveCubitEntity();
+
+            if (activeCubitEntity == null || activeCubitEntity.getCubit() == null) {
+                continue;
+            }
+
+            Wolf wolf = activeCubitEntity.getWolf();
+
+            if (wolf == null || wolf.isDead()) {
+                continue;
+            }
+
+            if (!wolf.getWorld().equals(unloadingChunk.getWorld())) {
+                continue;
+            }
+
+            Chunk wolfChunk = wolf.getLocation().getChunk();
+
+            if (wolfChunk.getX() != unloadingChunk.getX()
+                    || wolfChunk.getZ() != unloadingChunk.getZ()) {
+                continue;
+            }
+
+            if (!wolf.isTamed() || wolf.getOwner() == null) {
+                continue;
+            }
+
+            if (!player.getUniqueId().equals(wolf.getOwner().getUniqueId())) {
+                continue;
+            }
+
+            if (!wolf.getWorld().equals(player.getWorld())) {
+                continue;
+            }
+
+            double distanceSquared = wolf.getLocation().distanceSquared(player.getLocation());
+
+            if (distanceSquared > 80 * 80) {
+                activeCubitEntity.EquipCubit(
+                        plugin,
+                        player,
+                        activeCubitEntity.getCubit()
+                );
+            }
+        }
     }
-
-
-
 }

@@ -88,7 +88,7 @@ public class CubitRebirth {
 
         playerProfile.removeCubit(sacrificeCubit);
         //player.sendMessage(ChatColor.RED + "Cubit was removed.");
-        SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+        SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
         RebirthMenu.OpenRebirthMenu(plugin, player, 1);
 
     }

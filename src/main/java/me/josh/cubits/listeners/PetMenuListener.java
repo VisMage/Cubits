@@ -5,6 +5,7 @@ import me.josh.cubits.commands.MenuCommand;
 import me.josh.cubits.cubitdata.Cubit;
 import me.josh.cubits.menus.RebirthMenu;
 import me.josh.cubits.menus.PetMenu;
+import me.josh.cubits.menus.SquadMenu;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.utils.SoundUtil;
 import me.josh.cubits.utils.Utils;
@@ -41,10 +42,20 @@ public class PetMenuListener implements Listener {
 
         e.setCancelled(true);
 
+        if (e.getRawSlot() >= e.getView().getTopInventory().getSize()) {
+            return;
+        }
+
+        if (SquadMenu.isPetMenuIcon(plugin, e.getCurrentItem())) {
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
+            SquadMenu.openSquadMenu(plugin, player);
+            return;
+        }
+
         if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
 
             new MenuCommand().executeCommand(plugin, player, new String[]{"0"});
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.ARROW)) {
 
@@ -54,12 +65,12 @@ public class PetMenuListener implements Listener {
             } else if (e.getCurrentItem().getItemMeta().getDisplayName().equals(ChatColor.LIGHT_PURPLE + "Next")) {
                 PetMenu.OpenPetMenu(plugin, player, page + 1);
             }
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.PLAYER_HEAD)) {
             if (!e.getCurrentItem().getItemMeta().getDisplayName().equals(ChatColor.LIGHT_PURPLE + "Current Cubit")) {
 
-                SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+                SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
                 // Create a NamespacedKey
                 NamespacedKey key = new NamespacedKey(plugin, "uuid");
 
@@ -83,11 +94,11 @@ public class PetMenuListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.NETHER_STAR)) {
             //e.getWhoClicked().sendMessage(ChatColor.RED + "Rebirth coming soon!");
             RebirthMenu.OpenRebirthMenu(plugin, player, 1);
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.LEAD)) {
 
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
             //Check if player has a cubit equipped
             if (plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId()).getActiveCubitEntity() == null) {
                 e.getWhoClicked().sendMessage(ChatColor.RED + "You don't have a cubit equipped!");

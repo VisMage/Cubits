@@ -7,6 +7,7 @@ public enum MiniGameToken {
     FISHING,
     MYTHIC,
     ESSENCE,
+    GRACEFUL,
     COINS,
     GEMS,
     SLAYER_TOKENS,

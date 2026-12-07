@@ -24,11 +24,11 @@ import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 
-public class SellitemStoreListener implements Listener {
+public class SellItemStoreListener implements Listener {
 
     private final Main plugin;
 
-    public SellitemStoreListener(Main plugin) {
+    public SellItemStoreListener(Main plugin) {
         this.plugin = plugin;
     }
 
@@ -41,7 +41,7 @@ public class SellitemStoreListener implements Listener {
             // Open the correct shop menu
             if (v.getCustomName() != null && v.getCustomName().equalsIgnoreCase("Sell Shop")) {
                 SellItemStore.OpenSellItemStore(plugin, p);
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_YES, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_YES, 1, 1);
                 p.sendMessage(ChatColor.LIGHT_PURPLE + "Jace: " + ChatColor.WHITE + "You got the goods? I got the coin!");
                 e.setCancelled(true);
                 return;
@@ -56,7 +56,7 @@ public class SellitemStoreListener implements Listener {
             // Open the correct shop menu
             if (v.getCustomName() != null && v.getCustomName().equalsIgnoreCase("Boba")){
                 BobaShop.OpenBobaShop(plugin, p);
-                SoundUtil.PlaySoundAll(Sound.ENTITY_FROG_AMBIENT, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_FROG_AMBIENT, 1, 1);
                 p.sendMessage(ChatColor.LIGHT_PURPLE + "Boba: " + ChatColor.WHITE + "Ribbit ribbit!");
                 e.setCancelled(true);
                 return;
@@ -123,28 +123,28 @@ public class SellitemStoreListener implements Listener {
 
             if(!playerProfile.containsCubitItem(usedItem)){
                 if(shopID == 2){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_FROG_DEATH, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_FROG_DEATH, 1, 1);
                 }else{
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                 }
                 return;
             }
 
             if(playerProfile.getCubitItemByIdentifier(usedItem.getIdentifier()).getAmount() == 0){
                 if(shopID == 2){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_FROG_DEATH, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_FROG_DEATH, 1, 1);
                 }else{
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                 }
                 return;
             }
 
             if(shopID == 2){
-                SoundUtil.PlaySoundAll(Sound.ENTITY_FROG_EAT, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_FROG_EAT, 1, 1);
                 playerProfile.addPlayerVariables(PlayerVariables.FAVOR_BOBA, 1);
                 BobaShop.OpenBobaShop(plugin, p);
             }else{
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_TRADE, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_TRADE, 1, 1);
                 playerProfile.addPlayerVariables(PlayerVariables.FAVOR_SELLSHOP, 1);
                 SellItemStore.OpenSellItemStore(plugin, p);
             }
@@ -154,7 +154,7 @@ public class SellitemStoreListener implements Listener {
             return;
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             p.closeInventory();
         }
 
@@ -172,6 +172,28 @@ public class SellitemStoreListener implements Listener {
     public void onInventoryClick(final InventoryDragEvent e) {
         if (e.getView().getTitle().equals("Sell Shop") || e.getView().getTitle().equals("Boba Shop")) {
             e.setCancelled(true);
+        }
+    }
+
+    @EventHandler
+    public void onInventoryDrag(InventoryDragEvent event) {
+        String title = event.getView().getTitle();
+
+        if (!title.equals("Treat Shop")
+                && !title.equals("Slayer Shop")
+                && !title.equals("Fisherman Shop")
+                && !title.equals("Sell Shop")
+                && !title.equals("Boba Shop")) {
+            return;
+        }
+
+        int topInventorySize = event.getView().getTopInventory().getSize();
+
+        for (int rawSlot : event.getRawSlots()) {
+            if (rawSlot < topInventorySize) {
+                event.setCancelled(true);
+                return;
+            }
         }
     }
     //End

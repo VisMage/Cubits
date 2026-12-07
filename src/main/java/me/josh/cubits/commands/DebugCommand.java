@@ -23,7 +23,7 @@ public class DebugCommand implements SubCommand{
         //Vis_Mage check
         if(!p.getName().equals("Vis_Mage")){
             Bukkit.broadcastMessage(ChatColor.RED + "" + ChatColor.ITALIC + "No");
-            SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
             return;
         }
 

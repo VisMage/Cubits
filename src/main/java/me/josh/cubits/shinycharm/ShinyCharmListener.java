@@ -51,7 +51,7 @@ public class ShinyCharmListener implements Listener {
 
         playerProfile.addShinyCharms(armorStandId);
 
-        SoundUtil.PlaySoundAll(Sound.BLOCK_AMETHYST_BLOCK_PLACE, 1, 1);
+        SoundUtil.playToPlayer(player, Sound.BLOCK_AMETHYST_BLOCK_PLACE, 1, 1);
         playerProfile.addPlayerVariables(PlayerVariables.SHINY_CHARMS, 1);
         player.sendMessage(ChatColor.LIGHT_PURPLE + "You found a Shiny Charm! (" + playerProfile.getPlayerVariables().get(PlayerVariables.SHINY_CHARMS) + "/" + plugin.shinyCharmTotal + ")");
     }

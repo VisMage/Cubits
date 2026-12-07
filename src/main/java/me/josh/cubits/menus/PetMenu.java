@@ -92,6 +92,7 @@ public class PetMenu extends CubitGui {
             gui.setItem(8, NEXT_ICON);
         gui.setItem(49, CLOSE_ICON);
         gui.setItem(47, UNEQUIP_ICON);
+        gui.setItem(48, SquadMenu.createPetMenuIcon(plugin));
         gui.setItem(51, PICKUP_ICON);
         gui.setItem(4, getPlayerCurrentPetItemStack(plugin, playerProfile));
 

@@ -19,11 +19,30 @@ public class FishingTask {
         DEFAULT_TASKS = new WeightedList<>();
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CARP, 5));
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CHUB, 5));
-        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CHUB_TITANIC, 3));
+        //DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CHUB_TITANIC, 3));
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_SUNFISH, 5));
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_MOONFISH, 5));
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_SHROOMA_RED, 5));
         DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_SHROOMA_BROWN, 5));
+
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_BATFISH, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CATFISH, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_BEASTFIN, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_TETRAMINO, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_SNAD, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_SANDSNAPPER, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_CROWNFISH, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_BLOBFISH, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_FLYING_MAKKO, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_ABYSS_SNAPPER, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_VOID_SQUID, 5));
+        //DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_PHOENIX_FISH, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_COMMON_BLUBHORSE, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_PETITE_BLUBHORSE, 5));
+        DEFAULT_TASKS.getWeightedEntries().add(new WeightedEntry<>(ItemBase.FISH_TIDAL_SHELLFISH, 5));
+
+
+
     }
 
     private FishingTask(){}
@@ -61,9 +80,9 @@ public class FishingTask {
 
 
         // Default Values
-        int min = 30;
-        int max = 50;
-        int tokens = 1;
+        int min = 15;
+        int max = 20;
+        int tokens = 2;
         ItemBase mob = traits.getWeightedValue();
 
         // Set Values Based on Target
@@ -75,7 +94,7 @@ public class FishingTask {
         if(mob == ItemBase.FISH_CHUB) {
             min = 20;
             max = 30;
-            tokens = 2;
+            tokens = 4;
         }
 
         if(mob == ItemBase.FISH_CHUB_TITANIC) {
@@ -87,7 +106,7 @@ public class FishingTask {
         if(mob == ItemBase.FISH_SUNFISH) {
             min = 15;
             max = 25;
-            tokens = 3;
+            tokens = 4;
         }
 
         if(mob == ItemBase.FISH_MOONFISH) {
@@ -99,13 +118,13 @@ public class FishingTask {
         if(mob == ItemBase.FISH_SHROOMA_RED) {
             min = 10;
             max = 20;
-            tokens = 2;
+            tokens = 5;
         }
 
         if(mob == ItemBase.FISH_SHROOMA_BROWN) {
             min = 10;
             max = 20;
-            tokens = 2;
+            tokens = 6;
         }
 
 

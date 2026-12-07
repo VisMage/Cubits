@@ -3,13 +3,13 @@ package me.josh.cubits.cubitentity;
 import me.josh.cubits.Main;
 import me.josh.cubits.cubitdata.Cubit;
 import me.josh.cubits.playerdata.PlayerProfile;
+import org.bukkit.Location;
 import org.bukkit.NamespacedKey;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
-import org.bukkit.inventory.ItemStack;
-import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 
 public class CubitEntity {
@@ -17,112 +17,169 @@ public class CubitEntity {
     private ArmorStand armorStand;
     private Wolf wolf;
 
-    public CubitEntity(){
+    public CubitEntity() {
     }
 
-    public void EquipCubit(Main plugin, Player p, Cubit cubit) {
+    public void EquipCubit(Main plugin, Player player, Cubit cubit) {
+        EquipCubit(plugin, player, cubit, CubitEntityPositioning.getBehindPlayer(player));
+    }
 
-        if(wolf != null){
-            wolf.remove();
-            wolf = null;
-        }
+    public void EquipCubit(Main plugin, Player player, Cubit cubit, Location spawnLocation) {
+        DespawnCubit();
 
-        if(armorStand != null){
-            armorStand.remove();
-            armorStand = null;
+        if (plugin == null || player == null || cubit == null) {
+            return;
         }
 
         this.cubit = cubit;
 
-        //Create a wolf
-        wolf = p.getWorld().spawn(p.getLocation(), Wolf.class);
-        wolf.setOwner(p);
-        wolf.setMaxHealth(1000);
-        wolf.setHealth(1000);
+        if (!CubitEntityWorldRules.canSpawnCubitEntity(player.getWorld())) {
+            return;
+        }
+
+        Location location = spawnLocation == null
+                ? CubitEntityPositioning.getBehindPlayer(player)
+                : spawnLocation.clone();
+
+        location.setWorld(player.getWorld());
+
+        NamespacedKey cubitUuidKey = new NamespacedKey(plugin, "cubitUUID");
+
+        wolf = player.getWorld().spawn(spawnLocation, Wolf.class);
+        wolf.setOwner(player);
+        wolf.setMaxHealth(1000.0D);
+        wolf.setHealth(1000.0D);
         wolf.setInvisible(true);
         wolf.setInvulnerable(true);
         wolf.setSilent(true);
         wolf.setPersistent(false);
-        wolf.getPersistentDataContainer().set(new NamespacedKey(Main.getPlugin(Main.class), "cubitUUID"), PersistentDataType.STRING, cubit.getUuid().toString());
+        makeWolfPassive();
 
-        //Create an armorstand
-        armorStand = p.getWorld().spawn(p.getLocation().add(0, -0.5, 0), ArmorStand.class);
+        wolf.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
+
+        armorStand = player.getWorld().spawn(getArmorStandLocation(spawnLocation), ArmorStand.class);
         armorStand.setGravity(false);
         armorStand.setVisible(false);
         armorStand.setInvulnerable(true);
         armorStand.setPersistent(false);
-        armorStand.getPersistentDataContainer().set(new NamespacedKey(Main.getPlugin(Main.class), "cubitUUID"), PersistentDataType.STRING, cubit.getUuid().toString());
 
-        if(cubit.getSize() == 2){
-            armorStand.getAttribute(Attribute.SCALE).setBaseValue(2);
-        } else if (cubit.getSize() == 3) {
-            armorStand.getAttribute(Attribute.SCALE).setBaseValue(3);
-        }
+        armorStand.getPersistentDataContainer().set(cubitUuidKey, PersistentDataType.STRING, cubit.getUuid().toString());
 
+        applyCubitScale();
         SetCubitHead();
-
     }
 
 
-    public void SetCubitHead() {
-
-        if(wolf == null || armorStand == null ||cubit == null ){
+    private void makeWolfPassive() {
+        if (wolf == null) {
             return;
         }
 
-        ItemStack currentPet = CreateHead.createHead(cubit.getCubitBase().getDefaultSkin());
-        ItemMeta currentPetMeta = currentPet.getItemMeta();
-
-        String skinCurrent;
-        if(cubit.getAltSkin() == null){
-            skinCurrent = cubit.getCubitBase().getDefaultSkin();
-        }else{
-            skinCurrent = cubit.getAltSkin();
-        }
-
-        currentPet.setItemMeta(currentPetMeta);
-        armorStand.getEquipment().setHelmet(currentPet);
-
+        wolf.setTarget(null);
+        wolf.setSitting(false);
+        wolf.setCollidable(false);
     }
 
 
-
-    public void UnequipCubit(PlayerProfile playerProfile) {
-
-        if(wolf != null){
-            wolf.remove();
-            wolf = null;
+    public void teleportBehind(Player player) {
+        if (player == null || wolf == null || wolf.isDead()) {
+            return;
         }
 
-        if(armorStand != null){
-            armorStand.remove();
-            armorStand = null;
+        teleportTo(CubitEntityPositioning.getBehindPlayer(player));
+    }
+
+    public void teleportTo(Location location) {
+        if (location == null || wolf == null || wolf.isDead()) {
+            return;
+        }
+
+        wolf.teleport(location);
+
+        if (armorStand != null && !armorStand.isDead()) {
+            armorStand.teleport(getArmorStandLocation(location));
+        }
+    }
+
+    public Location getVisualLocation() {
+        if (armorStand != null && !armorStand.isDead()) {
+            return armorStand.getLocation().clone().add(0.0D, 1.0D, 0.0D);
+        }
+
+        if (wolf != null && !wolf.isDead()) {
+            return wolf.getLocation().clone().add(0.0D, 1.0D, 0.0D);
+        }
+
+        return null;
+    }
+
+    private Location getArmorStandLocation(Location baseLocation) {
+        return baseLocation.clone().add(0.0D, -0.5D, 0.0D);
+    }
+
+    private void applyCubitScale() {
+        if (armorStand == null || cubit == null) {
+            return;
+        }
+
+        AttributeInstance scaleAttribute = armorStand.getAttribute(Attribute.SCALE);
+
+        if (scaleAttribute == null) {
+            return;
+        }
+
+        if (cubit.getSize() == 2) {
+            scaleAttribute.setBaseValue(2.0D);
+        } else if (cubit.getSize() == 3) {
+            scaleAttribute.setBaseValue(3.0D);
+        }
+    }
+
+    public void SetCubitHead() {
+        if (armorStand == null || cubit == null || cubit.getCubitBase() == null) {
+            return;
+        }
+
+        if (armorStand.getEquipment() == null) {
+            return;
+        }
+
+        String skin = cubit.getAltSkin() == null
+                ? cubit.getCubitBase().getDefaultSkin()
+                : cubit.getAltSkin();
+
+        armorStand.getEquipment().setHelmet(CreateHead.createHead(skin));
+    }
+
+    public void UnequipCubit(PlayerProfile profile) {
+        if (profile != null) {
+            profile.setLastEquippedCubit(null);
         }
 
         cubit = null;
-        playerProfile.setLastEquippedCubit(null);
-
+        DespawnCubit();
     }
 
     public void DespawnCubit() {
-
-        if(wolf != null){
+        if (wolf != null) {
             wolf.remove();
             wolf = null;
         }
 
-        if(armorStand != null){
+        if (armorStand != null) {
             armorStand.remove();
             armorStand = null;
         }
-
     }
 
-    public boolean isActive(){
-        return wolf != null && armorStand != null;
+    public boolean isActive() {
+        return wolf != null
+                && !wolf.isDead()
+                && armorStand != null
+                && !armorStand.isDead()
+                && cubit != null;
     }
 
-    // Getters
     public Cubit getCubit() {
         return cubit;
     }

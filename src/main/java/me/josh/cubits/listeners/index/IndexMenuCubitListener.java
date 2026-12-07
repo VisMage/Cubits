@@ -37,7 +37,7 @@ public class IndexMenuCubitListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.PLAYER_HEAD)) {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.ARROW)) {
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.UI_BUTTON_CLICK, 1, 1);
             NamespacedKey changeKey = new NamespacedKey(plugin, "changePage");
             if(e.getCurrentItem().getItemMeta().getPersistentDataContainer().has(changeKey)){
                 int page = e.getCurrentItem().getItemMeta().getPersistentDataContainer().get(changeKey, PersistentDataType.INTEGER);
@@ -45,7 +45,7 @@ public class IndexMenuCubitListener implements Listener {
             }
 //
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             new IndexMenu().executeCommand(plugin, p, new String[]{"0"});
             //p.closeInventory();
         }

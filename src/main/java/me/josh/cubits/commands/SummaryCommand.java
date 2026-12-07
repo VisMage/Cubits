@@ -12,7 +12,7 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
-public class SummeryCommand implements SubCommand{
+public class SummaryCommand implements SubCommand{
     private static final String NAME = "Summery";
     private static final String DESCRIPTION = "Opens the Summery menu for your currently equipped Cubit.";
     private static final  String ERROR_COLOR = "&c";

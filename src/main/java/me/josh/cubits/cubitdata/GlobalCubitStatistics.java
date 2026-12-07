@@ -21,16 +21,18 @@ public class GlobalCubitStatistics implements Serializable {
         firstPlayerByCubitBase = new HashMap<>();
     }
 
-    public void AddCubitStatistic(Player player, CubitBase cubitBase){
-        if(cubitsObtainedByCubitBase.containsKey(cubitBase)){
-            cubitsObtainedByCubitBase.put(cubitBase, cubitsObtainedByCubitBase.get(cubitBase) + 1);
-            Main.getInstance().getLogger().info("Number of " + cubitBase.getName() + " obtained: " + cubitsObtainedByCubitBase.get(cubitBase));
-        }else{
-            cubitsObtainedByCubitBase.put(cubitBase, 1);
-            firstPlayerByCubitBase.put(cubitBase, player.getUniqueId());
-            Main.getInstance().getLogger().info("First " + cubitBase.getName() + " was obtained by " + Bukkit.getPlayer(firstPlayerByCubitBase.get(cubitBase)).getName());
+    public void AddCubitStatistic(Player player, CubitBase cubitBase) {
+        if (cubitBase == null || player == null) {
+            return;
         }
 
+        cubitsObtainedByCubitBase.putIfAbsent(cubitBase, 0);
+        cubitsObtainedByCubitBase.put(
+                cubitBase,
+                cubitsObtainedByCubitBase.get(cubitBase) + 1
+        );
+
+        firstPlayerByCubitBase.putIfAbsent(cubitBase, player.getUniqueId()); // Change from .getName()
     }
 
     // Serialization Methods
@@ -71,6 +73,24 @@ public class GlobalCubitStatistics implements Serializable {
             firstPlayerByCubitBase.put(cubitBase, uuid);
         }
 
+    }
+
+    public void repair() {
+        if (cubitsObtainedByCubitBase == null) {
+            cubitsObtainedByCubitBase = new HashMap<>();
+        }
+
+        if (firstPlayerByCubitBase == null) {
+            firstPlayerByCubitBase = new HashMap<>();
+        }
+
+        cubitsObtainedByCubitBase.entrySet().removeIf(entry ->
+                entry.getKey() == null || entry.getValue() == null
+        );
+
+        firstPlayerByCubitBase.entrySet().removeIf(entry ->
+                entry.getKey() == null || entry.getValue() == null
+        );
     }
 
     public Map<CubitBase, Integer> getCubitsObtainedByCubitBase() {

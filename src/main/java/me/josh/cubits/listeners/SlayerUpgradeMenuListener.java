@@ -57,9 +57,9 @@ public class SlayerUpgradeMenuListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.WIND_CHARGE)) {
             if (playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_TARGET_AMOUNT) == 0 || tokens < 10) {
                 // No task, or cannot afford the upgrade
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else if(playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_AMOUNT) < playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_TARGET_AMOUNT)){
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 10);
                 playerProfile.setPlayerVariable(PlayerVariables.SLAYER_POINTS_REWARD, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.SLAYER_AMOUNT, 0);
@@ -69,15 +69,15 @@ public class SlayerUpgradeMenuListener implements Listener {
                 SlayerTask.getRandomEntry(plugin, p);
             }else{
                 // Task is already ready to claim, prevent skipping
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }
             SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
 
         } else if (e.getCurrentItem().getType().equals(Material.COBWEB)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_SPIDER_SQUASHER) || tokens < 20) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 20);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_SPIDER_SQUASHER, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -85,9 +85,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.EMERALD)) {
             if (tokens < 5) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 5);
                 playerProfile.addPlayerVariables(PlayerVariables.SLAYER_TARGET_AMOUNT, playerProfile.getPlayerVariables().get(PlayerVariables.SLAYER_ORIGINAL_TARGET_AMOUNT) / 2);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -96,9 +96,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.DRAGON_HEAD)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_DRAGON) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_DRAGON, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -106,9 +106,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.WITHER_SKELETON_SKULL)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_WITHER) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_WITHER, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -116,9 +116,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.SCULK_SENSOR)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_WARDEN) || tokens < 30) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 30);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_WARDEN, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -126,9 +126,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.NETHER_STAR)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_BOSSRUSH) || tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_BOSSRUSH, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -136,9 +136,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.DIAMOND)) {
             if (playerProfile.getUpgrades().get(PlayerUpgrades.SLAYER_UPGRADE_POINTBOOST) || tokens < 50) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 50);
                 playerProfile.setUpgrades(PlayerUpgrades.SLAYER_UPGRADE_POINTBOOST, true);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
@@ -146,9 +146,9 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.IRON_BARS)) {
             if (tokens < 20 || playerProfile.getSlayerBlock() == null) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.setSlayerBlock(playerProfile.getSlayerMob());
                 playerProfile.removeMiniGameTokens(MiniGameToken.SLAYER_TOKENS, 10);
                 playerProfile.setPlayerVariable(PlayerVariables.SLAYER_POINTS_REWARD, 0);
@@ -162,15 +162,15 @@ public class SlayerUpgradeMenuListener implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.IRON_INGOT)) {
             if (playerProfile.getSlayerBlock() == null) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 playerProfile.setSlayerBlock(null);
                 SlayerUpgradeShop.OpenSlayerUpgradeStore(plugin, p);
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1); //Test Message
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1); //Test Message
             p.closeInventory();
         }
 

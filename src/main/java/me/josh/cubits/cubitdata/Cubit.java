@@ -2,6 +2,7 @@ package me.josh.cubits.cubitdata;
 
 import me.josh.cubits.items.HeldItem;
 import me.josh.cubits.items.ItemBase;
+import me.josh.cubits.utils.LevelingUtil;
 import org.bukkit.entity.Player;
 
 import java.io.*;
@@ -19,7 +20,6 @@ public class Cubit implements Serializable {
     private UUID uuid;
     private String name;
     private String description;
-    private int exp;
     private int rarity;
     private int starter;
     private int shiny;
@@ -108,26 +108,141 @@ public class Cubit implements Serializable {
         heldItem = ItemBase.NONE;
         size = 1;
         //originalOwner = ;
+        ensureDefaults();
     }
 
     // Serialization Methods
     @Serial
     private void writeObject(ObjectOutputStream oos) throws IOException {
         oos.defaultWriteObject();
-        oos.writeUTF(cubitBase.getName());
-        oos.writeUTF(heldItem.getIdentifier());
+
+        oos.writeUTF(cubitBase == null ? "" : cubitBase.getName());
+
+        if (heldItem == null || heldItem == ItemBase.NONE) {
+            oos.writeUTF("");
+        } else {
+            oos.writeUTF(heldItem.getIdentifier());
+        }
     }
 
-    private void readObject(ObjectInputStream ois) throws IOException, ClassNotFoundException {
+    private void readObject(ObjectInputStream ois)
+            throws IOException, ClassNotFoundException {
         ois.defaultReadObject();
 
         String cubitBaseName = ois.readUTF();
         cubitBase = CubitDatabase.getCubitBase(cubitBaseName);
 
-        String heldItemIdentifier = ois.readUTF();
-        ItemBase loadedHeldItem = CubitDatabase.getAllItem(heldItemIdentifier);
+        if (cubitBase == null) {
+            throw new InvalidObjectException("Unknown CubitBase in save: " + cubitBaseName);
+        }
 
-        heldItem = loadedHeldItem != null ? loadedHeldItem : ItemBase.NONE;
+        heldItem = ItemBase.NONE;
+
+        try {
+            String heldItemIdentifier = ois.readUTF();
+
+            if (heldItemIdentifier != null
+                    && !heldItemIdentifier.isBlank()
+                    && !heldItemIdentifier.equalsIgnoreCase("NONE")) {
+                ItemBase loadedHeldItem = CubitDatabase.getHeldItem(heldItemIdentifier);
+
+                if (loadedHeldItem != null) {
+                    heldItem = loadedHeldItem;
+                }
+            }
+        } catch (EOFException ignored) {
+            heldItem = ItemBase.NONE;
+        }
+
+        ensureDefaults();
+    }
+
+    private void ensureLevelData() {
+        if (stats == null) {
+            stats = new HashMap<>();
+        }
+
+        for (CubitStat stat : CubitStat.values()) {
+            stats.putIfAbsent(stat, 0);
+        }
+
+        if (grades == null) {
+            grades = new HashMap<>();
+        }
+
+        for (CubitStat stat : CubitStat.values()) {
+            grades.putIfAbsent(stat, 0);
+        }
+    }
+
+    public void ensureDefaults() {
+        ensureLevelData();
+
+        if (uuid == null) {
+            uuid = UUID.randomUUID();
+        }
+
+        if (ribbons == null) {
+            ribbons = new HashMap<>();
+        }
+
+        for (CubitRibbon ribbon : CubitRibbon.values()) {
+            ribbons.putIfAbsent(ribbon, false);
+        }
+
+        if (heldItem == null) {
+            heldItem = ItemBase.NONE;
+        }
+
+        if (name == null && cubitBase != null) {
+            name = cubitBase.getName();
+        }
+
+        if (description == null && cubitBase != null) {
+            description = cubitBase.getDescription();
+        }
+
+        if (trait == null) {
+            trait = "---";
+        }
+
+        if (trait2 == null) {
+            trait2 = "---";
+        }
+
+        if (trait3 == null) {
+            trait3 = "---";
+        }
+
+        if (trait4 == null) {
+            trait4 = "---";
+        }
+
+        if (trait5 == null) {
+            trait5 = "---";
+        }
+
+        if (size <= 0) {
+            size = 1;
+        }
+    }
+
+    public int getCubitStatExp(CubitStat stat) {
+        ensureLevelData();
+
+        if (stat == null) {
+            return 0;
+        }
+
+        return Math.max(0, stats.getOrDefault(stat, 0));
+    }
+
+    public int getCubitStatExpIntoCurrentLevel(CubitStat stat) {
+        return LevelingUtil.getExpIntoCurrentLevel(getCubitStatExp(stat));
+    }
+
+    public int getCubitStatExpRemainingUntilNextLevel(CubitStat stat) {
+        return LevelingUtil.getExpRemainingUntilNextLevel(getCubitStatExp(stat));
     }
 
     // Getters and Setters
@@ -152,14 +267,6 @@ public class Cubit implements Serializable {
         this.name = name;
     }
 
-    public int getExp() {
-        return exp;
-    }
-
-    public void setExp(int exp) {
-        this.exp = exp;
-    }
-
     public int getRarity() {
         return rarity;
     }
@@ -168,28 +275,50 @@ public class Cubit implements Serializable {
         this.rarity = rarity;
     }
 
-    public Map<CubitStat, Integer> getGrades() {
-        return grades;
-    }
-
-    public void setGrades(HashMap<CubitStat, Integer> grades) {
-        this.grades = grades;
-    }
-
     public Map<CubitStat, Integer> getStats() {
+        ensureLevelData();
         return stats;
     }
 
     public void setStats(HashMap<CubitStat, Integer> stats) {
-        this.stats = stats;
+        this.stats = stats == null ? new HashMap<>() : stats;
+        ensureLevelData();
     }
 
-    public void addStat(CubitStat cubitStat, int amount) {
-        stats.replace(cubitStat, stats.get(cubitStat) + amount);
+    public Map<CubitStat, Integer> getGrades() {
+        ensureLevelData();
+        return grades;
     }
 
-    public void addGrade(CubitStat cubitStat, int amount) {
-        grades.replace(cubitStat, grades.get(cubitStat) + amount);
+    public void setGrades(HashMap<CubitStat, Integer> grades) {
+        this.grades = grades == null ? new HashMap<>() : grades;
+        ensureLevelData();
+    }
+
+    public void addStat(CubitStat stat, int amount) {
+        if (stat == null || amount <= 0) {
+            return;
+        }
+
+        ensureLevelData();
+
+        int current = stats.getOrDefault(stat, 0);
+        long updated = (long) current + amount;
+
+        stats.put(stat, updated > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) updated);
+    }
+
+    public void addGrade(CubitStat stat, int amount) {
+        if (stat == null || amount <= 0) {
+            return;
+        }
+
+        ensureLevelData();
+
+        int current = grades.getOrDefault(stat, 0);
+        long updated = (long) current + amount;
+
+        grades.put(stat, updated > Integer.MAX_VALUE ? Integer.MAX_VALUE : (int) updated);
     }
 
     public String getAltSkin() {
@@ -200,17 +329,15 @@ public class Cubit implements Serializable {
         this.altSkin = altSkin;
     }
 
-    public int getCubitLevel(CubitStat whichStat) {
-        int statAmount = stats.get(whichStat);
+    public int getCubitLevel(CubitStat stat) {
+        ensureLevelData();
 
-        int level = 1;
-        int currentExpCeiling = STARTING_EXP;
-        while(exp >= currentExpCeiling) {
-            System.out.println("Level " + level + ": " + currentExpCeiling);
-            currentExpCeiling += STARTING_EXP + (STARTING_EXP * level * EXP_MULTIPLIER);
-            level++;
+        if (stat == null) {
+            return 1;
         }
-        return level;
+
+        int currentExp = stats.getOrDefault(stat, 0);
+        return LevelingUtil.getLevelFromExp(currentExp);
     }
 
     public void setUuid(UUID uuid) {

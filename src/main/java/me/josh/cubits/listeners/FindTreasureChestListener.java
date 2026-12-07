@@ -1,12 +1,13 @@
 package me.josh.cubits.listeners;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.enchants.EnchantManager;
 import me.josh.cubits.items.ItemBase;
 import me.josh.cubits.menus.TreasureChest;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.playerdata.PlayerUpgrades;
+import me.josh.cubits.utils.FishingEventUtil;
 import org.bukkit.Material;
-import org.bukkit.block.Block;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Item;
 import org.bukkit.entity.Player;
@@ -14,66 +15,88 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.player.PlayerFishEvent;
+import org.bukkit.inventory.ItemStack;
 
-import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 public class FindTreasureChestListener implements Listener {
-
     private final Main plugin;
 
     public FindTreasureChestListener(Main plugin) {
         this.plugin = plugin;
     }
 
-
-    @EventHandler
+    @EventHandler(ignoreCancelled = true)
     public void onPlayerFish(PlayerFishEvent event) {
-        final Player player = event.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-
-        int treasureLureOdds = 30;
-        if(playerProfile.getUpgrades().get(PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE)){
-            treasureLureOdds = 20;
+        if (!FishingEventUtil.isActualFishingCatch(event)) {
+            return;
         }
 
-        if (event.getCaught() instanceof Item) {
-            Random r = new Random();
-            float chance = r.nextFloat();
-            if (chance <= (float) 1 / treasureLureOdds) {
-                new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 1, 0);
-            } else {
-            }
+        if (!(event.getCaught() instanceof Item)) {
+            return;
         }
 
-        //END OF FISHING
+        Player player = event.getPlayer();
+        PlayerProfile profile = getProfile(player);
+
+        if (profile == null) {
+            return;
+        }
+
+        int denominator = 30;
+
+        if (hasUpgrade(profile, PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE)) {
+            denominator = 20;
+        }
+
+        double baseChance = 1.0D / denominator;
+        double finalChance = EnchantManager.applyPlunderTreasureChance(profile, baseChance);
+
+        if (roll(finalChance)) {
+            new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 1, 0);
+        }
     }
 
+    @EventHandler(ignoreCancelled = true)
+    public void onBreak(BlockBreakEvent event) {
+        Player player = event.getPlayer();
+        Material blockType = event.getBlock().getType();
+        ItemStack tool = player.getInventory().getItemInMainHand();
 
-    @EventHandler
-    public void onBreak(BlockBreakEvent e) {
-
-        Player player = e.getPlayer();
-        Block block = (Block) e.getBlock();
-
-        if (block.getType() == Material.STONE || block.getType() == Material.DEEPSLATE && !e.getPlayer().getInventory().getItemInMainHand().containsEnchantment(Enchantment.SILK_TOUCH)) {
-            Random r = new Random();
-            float chance = r.nextFloat();
-            if (chance <= 1/1000f) {
-                new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 3, 0);
-            } else {
-            }
+        if ((blockType == Material.STONE || blockType == Material.DEEPSLATE)
+                && !hasSilkTouch(tool)
+                && roll(0.001D)) {
+            new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 3, 0);
         }
 
-        if (block.getType().toString().contains("LOG")) {
-            Random r = new Random();
-            float chance = r.nextFloat();
-            if (chance <= 1/300f) {
-                new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 2, 0);
-            }
+        if (blockType.name().contains("LOG") && roll(1.0D / 300.0D)) {
+            new TreasureChest().OpenTreasureChest(plugin, player, ItemBase.DUMMY, 2, 0);
         }
-
-        // End of block break event
     }
 
+    private PlayerProfile getProfile(Player player) {
+        if (player == null || plugin.getPlayerProfileManager() == null) {
+            return null;
+        }
 
+        return plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+    }
+
+    private boolean hasUpgrade(PlayerProfile profile, PlayerUpgrades upgrade) {
+        if (profile == null || upgrade == null || profile.getUpgrades() == null) {
+            return false;
+        }
+
+        Boolean unlocked = profile.getUpgrades().get(upgrade);
+
+        return unlocked != null && unlocked;
+    }
+
+    private boolean hasSilkTouch(ItemStack itemStack) {
+        return itemStack != null && itemStack.containsEnchantment(Enchantment.SILK_TOUCH);
+    }
+
+    private boolean roll(double chance) {
+        return ThreadLocalRandom.current().nextDouble() < Math.min(1.0D, Math.max(0.0D, chance));
+    }
 }

@@ -42,7 +42,7 @@ public class RebirthMenuListener implements Listener {
 
         if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
             PetMenu.OpenPetMenu(plugin, player, 1);
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.ARROW)) {
             int page = Integer.parseInt(e.getView().getTitle().replace(ChatColor.DARK_PURPLE + "Rebirth - page ", ""));
@@ -51,12 +51,12 @@ public class RebirthMenuListener implements Listener {
             } else if (e.getCurrentItem().getItemMeta().getDisplayName().equals(ChatColor.LIGHT_PURPLE + "Next")) {
                 RebirthMenu.OpenRebirthMenu(plugin, player, page + 1);
             }
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.PLAYER_HEAD)) {
             if (!e.getCurrentItem().getItemMeta().getDisplayName().equals(ChatColor.LIGHT_PURPLE + "Current Cubit")) {
 
-                SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+                SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
                 // Create a NamespacedKey
                 NamespacedKey key = new NamespacedKey(plugin, "uuid");
 

@@ -98,19 +98,6 @@ public class BagPotionMenu extends CubitGui {
 
             ArrayList<String> lore = new ArrayList<>();
             lore.add(ChatColor.LIGHT_PURPLE + potionItemBase.getDescription());
-            //lore.add(ChatColor.WHITE + item.getIngredients());
-
-
-            //lore.add(ChatColor.WHITE + "Uses - 0");
-//            if(potionItemBase.getAmount2() != 0) {
-//                if (!playerProfile.containsCubitItem(potionItemBase.getId2())) {
-//                    lore.add(ChatColor.WHITE + "Uses - 0");
-//                } else {
-//                    lore.add(ChatColor.WHITE + "Uses - " + playerProfile.getCubitItemByIdentifier(potionItemBase.getId2().getIdentifier()).getAmount());
-//                }
-//            }
-
-            lore.add(ChatColor.LIGHT_PURPLE + potionItemBase.getDescription());
             lore.add(ChatColor.WHITE + "");
 
             PlayerVariables potionVariable = PotionDurationManager.getVariableFor(potionItemBase);

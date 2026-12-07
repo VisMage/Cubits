@@ -83,34 +83,34 @@ public class BagCookingListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.CLOCK)) {
 
             if(!playerProfile.containsCubitItem(item.getId1())){
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                 return;
             }
 
             if(item.getAmount2() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId2())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount3() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId3())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount4() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId4())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
 
             if(item.getAmount5() != 0) {
                 if(!playerProfile.containsCubitItem(item.getId5())){
-                    SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+                    SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
                     return;
                 }
             }
@@ -121,7 +121,8 @@ public class BagCookingListener implements Listener {
                         if(item.getAmount4() == 0 || playerProfile.getCubitItemByIdentifier(item.getId4().getIdentifier()).getAmount() >= item.getAmount4()) {
                             if(item.getAmount5() == 0 || playerProfile.getCubitItemByIdentifier(item.getId5().getIdentifier()).getAmount() >= item.getAmount5()) {
                                 playerProfile.addCubitItem(item , 1);
-                                item.OnConsume(playerProfile.getActiveCubitEntity().getCubit(), playerProfile);
+                                item.OnConsume(playerProfile.getActiveCubitEntity().getCubit(), playerProfile, p);
+                                //item.OnConsume(playerProfile.getActiveCubitEntity().getCubit(), playerProfile);
                                 playerProfile.removeCubitItem(item.getId1() , item.getAmount1());
                                 playerProfile.removeCubitItem(item.getId2() , item.getAmount2());
                                 playerProfile.removeCubitItem(item.getId3() , item.getAmount3());
@@ -136,7 +137,7 @@ public class BagCookingListener implements Listener {
                 }
             }
 
-            SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_NO, 1, 1);
             return;
 
 //            if(playerProfile.getPlayerInventory().get(item.getId1()) >= item.getAmount1()
@@ -153,12 +154,12 @@ public class BagCookingListener implements Listener {
 //                SoundUtil.PlaySoundAll(Sound.ENTITY_PLAYER_BURP, 1, 1);
 //                return;
 //            }else{
-//                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_NO, 1, 1);
+//                SoundUtil.playToPlayer(player, Sound.ENTITY_VILLAGER_NO, 1, 1);
 //                return;
 //            }
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             new BagCategoryCommand().executeCommand(plugin, p, new String[]{"0"});
             //p.closeInventory();
         }

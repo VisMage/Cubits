@@ -61,12 +61,12 @@ public class StarterListener implements Listener {
             return;
         } else if (container.has(key, PersistentDataType.STRING)) {
             chosenStarter = container.get(key, PersistentDataType.STRING);
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.UI_BUTTON_CLICK, 1, 1);
             p.closeInventory();
         } else if (e.getCurrentItem().getType().equals(Material.CLOCK) && customModelDataValue == 1010) {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             p.closeInventory();
             return;
         }

@@ -43,7 +43,7 @@ public class AchievementListener implements Listener {
 
             if (killer instanceof Player){
                 if(playerProfile.getAch3Mob() == killedMob) {
-                    SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                    SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                     playerProfile.addPlayerVariables(PlayerVariables.ACHIEVEMENT_AMOUNT_3, 1);
                 }
 
@@ -62,7 +62,7 @@ public class AchievementListener implements Listener {
         PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
 
         if (block.getType() == playerProfile.getAch4Block() || block.getType() == playerProfile.getAch4BlockAlt()) {
-            //SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+            //SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
             playerProfile.addPlayerVariables(PlayerVariables.ACHIEVEMENT_AMOUNT_4, 1);
         }
     }

@@ -1,64 +1,149 @@
 package me.josh.cubits.cubitentity;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.cubitdata.Cubit;
 import me.josh.cubits.playerdata.PlayerProfile;
-import org.bukkit.*;
+import org.bukkit.Bukkit;
+import org.bukkit.Color;
+import org.bukkit.Location;
+import org.bukkit.Particle;
+import org.bukkit.World;
 import org.bukkit.entity.ArmorStand;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
 
 public class Animator {
-
     private final Main plugin;
+
+    private static int ticker = 0;
 
     public Animator(Main plugin) {
         this.plugin = plugin;
     }
 
-
-    //Register a ticker
-    static int ticker = 0;
-
     public void runGlobalAnimation() {
-
-        //Calculate the next tick location
-        double bonusY;
-        if (ticker > 20) {
-            bonusY = (double) -(ticker - 40) / 100;
-            if (ticker > 40) ticker = 0;
-        } else {
-            bonusY = (double) ticker / 100;
+        if (plugin == null || plugin.getPlayerProfileManager() == null) {
+            return;
         }
-        ticker++;
 
-        NamespacedKey key = new NamespacedKey(plugin, "cubitUUID");
+        double bobOffset = getBobOffset();
 
-        //Teleport armorstands
         for (Player player : Bukkit.getOnlinePlayers()) {
-            PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
-            if (playerProfile == null){
+            PlayerProfile profile = plugin.getPlayerProfileManager()
+                    .getProfileOf(player.getUniqueId());
+
+            if (profile == null) {
                 continue;
             }
-            if (!playerProfile.getActiveCubitEntity().isActive()){
+
+            CubitEntity cubitEntity = profile.getActiveCubitEntity();
+
+            if (cubitEntity == null || !cubitEntity.isActive()) {
                 continue;
             }
 
-            Wolf wolf = playerProfile.getActiveCubitEntity().getWolf();
-            ArmorStand armorStand = playerProfile.getActiveCubitEntity().getArmorStand();
-            player.getWorld().spawnParticle(Particle.DUST, wolf.getLocation().add(0, 0.8, 0), 15, 0, 0, 0, 0, new Particle.DustOptions(Color.AQUA, 1.4F));
+            Wolf wolf = cubitEntity.getWolf();
+            ArmorStand armorStand = cubitEntity.getArmorStand();
+            Cubit cubit = cubitEntity.getCubit();
 
-            if (playerProfile.getActiveCubitEntity().getCubit().getShiny() == 1){
-                player.getWorld().spawnParticle(Particle.ELECTRIC_SPARK, wolf.getLocation().add(0, 1.0, 0), 6, 0, 0.5, 0.5, 0.5);
+            if (wolf == null || armorStand == null || cubit == null) {
+                continue;
             }
 
-            armorStand.teleport(wolf.getLocation().add(0, -0.5 + bonusY, 0));
-            wolf.setTarget(null);
+            if (wolf.isDead() || armorStand.isDead()) {
+                continue;
+            }
 
+            if (!wolf.getWorld().equals(player.getWorld())) {
+                continue;
+            }
 
+            animateArmorStand(armorStand, wolf, bobOffset);
+            spawnAmbientParticles(player, cubitEntity, cubit);
+            keepWolfPassive(wolf);
         }
-
-
     }
 
+    private double getBobOffset() {
+        /*
+         * GameManager currently runs Animator every 2 ticks.
+         * This creates a soft up/down bob over about 40 animation ticks.
+         */
+        double bobOffset;
 
+        if (ticker > 20) {
+            bobOffset = -(ticker - 40) / 100.0D;
+
+            if (ticker > 40) {
+                ticker = 0;
+            }
+        } else {
+            bobOffset = ticker / 100.0D;
+        }
+
+        ticker++;
+        return bobOffset;
+    }
+
+    private void animateArmorStand(ArmorStand armorStand, Wolf wolf, double bobOffset) {
+        Location wolfLocation = wolf.getLocation();
+
+        Location armorStandLocation = wolfLocation.clone().add(
+                0.0D,
+                -0.5D + bobOffset,
+                0.0D
+        );
+
+        armorStandLocation.setYaw(wolfLocation.getYaw());
+        armorStandLocation.setPitch(0.0F);
+
+        armorStand.teleport(armorStandLocation);
+    }
+
+    private void spawnAmbientParticles(
+            Player player,
+            CubitEntity cubitEntity,
+            Cubit cubit
+    ) {
+        Location visualLocation = cubitEntity.getVisualLocation();
+
+        if (visualLocation == null) {
+            return;
+        }
+
+        World world = player.getWorld();
+
+        /*
+         * Small normal Cubit sparkle.
+         * Reduced from the older 15 particles every animation tick so it is
+         * less visually noisy and easier on the server.
+         */
+        world.spawnParticle(
+                Particle.DUST,
+                visualLocation.clone().add(0.0D, 0.1D, 0.0D),
+                3,
+                0.18D,
+                0.18D,
+                0.18D,
+                0.0D,
+                new Particle.DustOptions(Color.AQUA, 0.9F)
+        );
+
+        if (cubit.getShiny() == 1) {
+            world.spawnParticle(
+                    Particle.ELECTRIC_SPARK,
+                    visualLocation.clone().add(0.0D, 0.15D, 0.0D),
+                    4,
+                    0.25D,
+                    0.35D,
+                    0.25D,
+                    0.05D
+            );
+        }
+    }
+
+    private void keepWolfPassive(Wolf wolf) {
+        wolf.setTarget(null);
+        wolf.setSitting(false);
+    }
 }

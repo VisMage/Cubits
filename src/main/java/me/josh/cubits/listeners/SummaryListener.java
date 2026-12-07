@@ -2,7 +2,7 @@ package me.josh.cubits.listeners;
 
 import me.josh.cubits.Main;
 import me.josh.cubits.commands.PetMenuCommand;
-import me.josh.cubits.commands.SummeryCommand;
+import me.josh.cubits.commands.SummaryCommand;
 import me.josh.cubits.items.ItemBase;
 import me.josh.cubits.menus.RibbonMenu;
 import me.josh.cubits.playerdata.PlayerProfile;
@@ -15,11 +15,11 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
 
-public class SummeryListener implements Listener {
+public class SummaryListener implements Listener {
 
     private final Main plugin;
 
-    public SummeryListener(Main plugin) {
+    public SummaryListener(Main plugin) {
         this.plugin = plugin;
     }
 
@@ -37,15 +37,15 @@ public class SummeryListener implements Listener {
         if(playerProfile.getActiveCubitEntity().getCubit() == null){return;}
 
         if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             e.getWhoClicked().closeInventory();
 
         } else if (e.getCurrentItem().getType().equals(Material.ARROW)) {
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
             new PetMenuCommand().executeCommand(plugin, player, new String[]{"1"});
 
         } else if (e.getCurrentItem().getType().equals(Material.SPECTRAL_ARROW)) {
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
             //new PetMenuCommand().executeCommand(plugin, player, new String[]{"1"});
             RibbonMenu.openRibbonMenu(plugin, player);
 
@@ -53,13 +53,13 @@ public class SummeryListener implements Listener {
             SoundUtil.PlaySoundAll(Sound.ITEM_ARMOR_EQUIP_ELYTRA, 1, 1);
             ItemBase heldItem = playerProfile.getActiveCubitEntity().getCubit().getHeldItem();
             heldItem.OnUnequip(playerProfile.getActiveCubitEntity().getCubit(), playerProfile);
-            new SummeryCommand().executeCommand(plugin, player, new String[]{"1"});
+            new SummaryCommand().executeCommand(plugin, player, new String[]{"1"});
 
         } else if (e.getCurrentItem().getType().equals(Material.PLAYER_HEAD)) {
             return;
 
         } else if (e.getCurrentItem().getType().equals(Material.GRAY_DYE)) {
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
             //Check if player has cubit equipped
             if (playerProfile.getActiveCubitEntity().getCubit() != null){
                 //Despawn cubit
@@ -74,7 +74,7 @@ public class SummeryListener implements Listener {
             }
 
         } else if (e.getCurrentItem().getType().equals(Material.LEAD)) {
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
             //Check if player has cubit equipped
             if (playerProfile.getActiveCubitEntity().getCubit() != null){
                 //Despawn cubit

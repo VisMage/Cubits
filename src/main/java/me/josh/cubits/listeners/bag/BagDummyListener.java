@@ -34,7 +34,7 @@ public class BagDummyListener implements Listener {
         } else if (e.getCurrentItem().getType().equals(Material.CLOCK)) {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             new BagCategoryCommand().executeCommand(plugin, p, new String[]{"0"});
             //p.closeInventory();
         }

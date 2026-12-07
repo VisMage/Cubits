@@ -16,6 +16,7 @@ import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.SkullMeta;
 
 import java.util.Arrays;
+import java.util.List;
 
 public class BagCategoryMenu extends CubitGui {
     private static final int INVENTORY_SIZE = 27;
@@ -27,6 +28,7 @@ public class BagCategoryMenu extends CubitGui {
     private static final ItemStack SKIN_ITEMS_ICON;
     private static final ItemStack POTIONS_ICON;
     private static final ItemStack COOKING_ICON;
+    private static final ItemStack baitMenuItem;
 
     static {
         BACK_ICON = new ItemStack(Material.BARRIER, 1);
@@ -69,6 +71,21 @@ public class BagCategoryMenu extends CubitGui {
         cooking_meta.setDisplayName("Cooking");
         //cooking_meta.setCustomModelData(10101);
         COOKING_ICON.setItemMeta(cooking_meta);
+
+        baitMenuItem = new ItemStack(Material.FISHING_ROD);
+        ItemMeta baitMenuMeta = baitMenuItem.getItemMeta();
+
+        if (baitMenuMeta != null) {
+            baitMenuMeta.setDisplayName(ChatColor.AQUA + "Fishing Bait");
+            baitMenuMeta.setLore(List.of(
+                    ChatColor.GRAY + "Equip bait used while fishing.",
+                    "",
+                    ChatColor.YELLOW + "Click to open."
+            ));
+
+            baitMenuItem.setItemMeta(baitMenuMeta);
+        }
+
     }
 
     public static void openBagCategoryMenu(Main plugin, Player p) {
@@ -88,6 +105,7 @@ public class BagCategoryMenu extends CubitGui {
         gui.setItem(15, POTIONS_ICON);
         gui.setItem(22, BACK_ICON);
         gui.setItem(26, COOKING_ICON);
+        gui.setItem(18, baitMenuItem);
 
         p.openInventory(gui);
     }

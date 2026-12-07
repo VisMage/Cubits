@@ -40,7 +40,7 @@ public class TreasureTrackerMenuListener implements Listener {
             // Open the correct shop menu (Add other slayer master later)
             if (v.getCustomName() != null && v.getCustomName().equalsIgnoreCase("Montgomery")) {
                 TreasureTrackerMenu.openTreasureTrackerMenu(plugin, p);
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_YES, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_YES, 1, 1);
                 p.sendMessage(ChatColor.LIGHT_PURPLE + "Montgomery: " + ChatColor.WHITE + "You came at the right time ol' bean, I'm hot on a new lead!");
                 e.setCancelled(true);
                 return;
@@ -82,27 +82,27 @@ public class TreasureTrackerMenuListener implements Listener {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.COMPASS)) {
             if (!plugin.getTreasureTrackingManager().hasActiveTreasure(p)) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 plugin.getTreasureTrackingManager().startTreasureTracking(p);
                 p.closeInventory();
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
                 plugin.getTreasureTrackingManager().giveCurrentTreasureCompass(p);
                 p.closeInventory();
             }
         } else if (e.getCurrentItem().getType().equals(Material.GOLD_INGOT)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
             FishermanShop.OpenFishermanShop(plugin, p, "Fisherman Shop", SetDailyShopStock.fishing_store_Item1, SetDailyShopStock.fishing_store_Item2, SetDailyShopStock.fishing_store_Item3, playerProfile.getPlayerVariables().get(PlayerVariables.FAVOR_FISHERMAN));
         } else if (e.getCurrentItem().getType().equals(Material.MAP)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.PAPER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
         } else if (e.getCurrentItem().getType().equals(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
             FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             p.closeInventory();
         }
 

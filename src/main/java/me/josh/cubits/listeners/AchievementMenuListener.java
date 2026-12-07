@@ -18,6 +18,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.inventory.ItemStack;
 
 public class AchievementMenuListener  implements Listener {
     private final Main plugin;
@@ -29,19 +30,19 @@ public class AchievementMenuListener  implements Listener {
     @EventHandler
     public void onMenuClick(InventoryClickEvent e) {
 
-        if (!e.getView().getTitle().startsWith("Achievement Menu")) return;
+        if (!(e.getWhoClicked() instanceof Player player)) {return;}
+        if (!e.getView().getTitle().equals("Achievement Menu")) return;
         if (e.getCurrentItem() == null) return;
-
         e.setCancelled(true);
-
+        if (e.getClickedInventory() == null || !e.getClickedInventory().equals(e.getView().getTopInventory())) {return;}
+        ItemStack clicked = e.getCurrentItem();
+        if (clicked == null || clicked.getType().isAir() || !clicked.hasItemMeta()) {return;}
         Player p = (Player) e.getWhoClicked();
         PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(p.getUniqueId());
+        if (playerProfile == null) {return;}
         int customModelDataValue;
-
         //Fix error?
-        if (e.getCurrentItem() == null) {
-            return;
-        }
+        if (e.getCurrentItem() == null) {return;}
 
         // Check if clicked item has CustomModelData. If it does, saves it to int. If not, int set to 0.
         if (e.getCurrentItem().getItemMeta() != null && e.getCurrentItem().getItemMeta().hasCustomModelData()) {
@@ -55,7 +56,7 @@ public class AchievementMenuListener  implements Listener {
         if (e.getCurrentItem().getType().equals(Material.STRUCTURE_VOID)) {
             //Add achievement claiming
             //If all are claimed, give next tier
-            SoundUtil.PlaySoundAll(Sound.UI_BUTTON_CLICK, 1, 1);
+            SoundUtil.playToPlayer(player, Sound.UI_BUTTON_CLICK, 1, 1);
 
             if(playerProfile.isAch1() && playerProfile.isAch2() && playerProfile.isAch3() && playerProfile.isAch4() && playerProfile.isAch5()){
                 playerProfile.setAch1(false);
@@ -196,7 +197,7 @@ public class AchievementMenuListener  implements Listener {
 
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
             new MenuCommand().executeCommand(plugin, p, new String[]{"0"});
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
         }
 
 

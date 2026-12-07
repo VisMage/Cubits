@@ -44,6 +44,9 @@ public class SetDailyShopStock {
     public static ItemBase slayer_store_Item1;
     public static ItemBase slayer_store_Item2;
     public static ItemBase slayer_store_Item3;
+    public static ItemBase combat_store_Item1;
+    public static ItemBase combat_store_Item2;
+    public static ItemBase combat_store_Item3;
 
 
     public SetDailyShopStock(){
@@ -88,6 +91,9 @@ public class SetDailyShopStock {
         slayer_store_Item1 = ShopkeeperRandomStock.SLAYER_SHOP.getRandomEntry();
         slayer_store_Item2 = ShopkeeperRandomStock.SLAYER_SHOP.getRandomEntry();
         slayer_store_Item3 = ShopkeeperRandomStock.SLAYER_SHOP.getRandomEntry();
+        combat_store_Item1 = ShopkeeperRandomStock.COMBAT_SHOP.getRandomEntry();
+        combat_store_Item2 = ShopkeeperRandomStock.COMBAT_SHOP.getRandomEntry();
+        combat_store_Item3 = ShopkeeperRandomStock.COMBAT_SHOP.getRandomEntry();
 
 
     }

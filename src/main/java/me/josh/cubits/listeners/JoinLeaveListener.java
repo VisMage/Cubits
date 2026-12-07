@@ -2,6 +2,7 @@ package me.josh.cubits.listeners;
 
 import me.josh.cubits.Main;
 import me.josh.cubits.cubitdata.Cubit;
+import me.josh.cubits.cubitentity.CubitEntity;
 import me.josh.cubits.playerdata.PlayerProfile;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -16,51 +17,48 @@ public class JoinLeaveListener implements Listener {
     }
 
     @EventHandler
-    public void onPlayerJoin(PlayerJoinEvent e) {
+    public void onPlayerJoin(PlayerJoinEvent event) {
+        Player player = event.getPlayer();
 
-        Player player = e.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+        PlayerProfile profile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
 
-        //Check if player has cubit equipped
-        if (playerProfile.getActiveCubitEntity().getCubit() != null){
-            Cubit cubit = playerProfile.getActiveCubitEntity().getCubit();
-
-            //Despawn cubit
-            playerProfile.getActiveCubitEntity().EquipCubit(plugin, player, cubit);
-
-            //Equip last equipped cubit
-            if(playerProfile.getLastEquippedCubit() != null){
-                playerProfile.equipActiveCubit(plugin, player, playerProfile.getLastEquippedCubit());
-            }
-
-            //Reset Treasure Tracker Steps
-            playerProfile.setTreasureTrackerStep(0);
-
+        if (profile == null) {
+            return;
         }
 
+        profile.ensureDefaults();
+
+        Cubit lastEquippedCubit = profile.getLastEquippedCubit();
+
+        if (lastEquippedCubit != null) {
+            profile.equipActiveCubit(plugin, player, lastEquippedCubit);
+        }
+
+        profile.setTradeReady(false);
+        profile.setTreasureTrackerStep(0);
     }
 
 
     @EventHandler
-    public void onPlayerLeave(PlayerQuitEvent e) {
+    public void onPlayerLeave(PlayerQuitEvent event) {
+        Player player = event.getPlayer();
 
-        Player player = e.getPlayer();
-        PlayerProfile playerProfile = plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
+        PlayerProfile profile =
+                plugin.getPlayerProfileManager().getProfileOf(player.getUniqueId());
 
-        //Check if player has cubit equipped
-        if (playerProfile.getActiveCubitEntity().getCubit() != null){
-
-            //Despawn cubit
-            playerProfile.getActiveCubitEntity().DespawnCubit();
+        if (profile == null) {
+            return;
         }
 
-        //Cancel pending trade
-        playerProfile.setTradeReady(false);
-        //playerProfile.setTradePlayer(null);
+        CubitEntity activeCubitEntity = profile.getActiveCubitEntity();
 
-        //Reset Treasure Tracker Steps
-        playerProfile.setTreasureTrackerStep(0);
+        if (activeCubitEntity != null && activeCubitEntity.getCubit() != null) {
+            activeCubitEntity.DespawnCubit();
+        }
 
+        profile.setTradeReady(false);
+        profile.setTreasureTrackerStep(0);
     }
+
 
 }

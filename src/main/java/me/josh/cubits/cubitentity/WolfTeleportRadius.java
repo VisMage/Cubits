@@ -1,16 +1,15 @@
 package me.josh.cubits.cubitentity;
 
 import me.josh.cubits.Main;
+import me.josh.cubits.cubitdata.Cubit;
+import me.josh.cubits.playerdata.PlayerProfile;
 import org.bukkit.Bukkit;
-import org.bukkit.NamespacedKey;
-import org.bukkit.entity.Entity;
+import org.bukkit.Particle;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wolf;
-import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitRunnable;
 
 public class WolfTeleportRadius extends BukkitRunnable {
-
     private final Main plugin;
 
     public WolfTeleportRadius(Main plugin) {
@@ -19,20 +18,97 @@ public class WolfTeleportRadius extends BukkitRunnable {
 
     @Override
     public void run() {
+        if (plugin.getPlayerProfileManager() == null) {
+            return;
+        }
+
         for (Player player : Bukkit.getOnlinePlayers()) {
-            for (Entity entity : player.getWorld().getEntities()) {
-                if (entity instanceof Wolf) {
-                    Wolf wolf = (Wolf) entity;
-                    if (wolf.isTamed() && wolf.getOwner() == player && wolf.getPersistentDataContainer().has(new NamespacedKey(plugin, "cubitUUID"), PersistentDataType.STRING)) {
-                        double distance = wolf.getLocation().distance(player.getLocation());
-                        if (distance > 50.0) {
-                            // You can customize however you want the teleport to be.
-                            wolf.teleport(player.getLocation().subtract(player.getEyeLocation().getDirection().multiply(2)));
-                        }
-                    }
-                }
+            PlayerProfile profile = plugin.getPlayerProfileManager()
+                    .getProfileOf(player.getUniqueId());
+
+            if (profile == null || profile.getActiveCubitEntity() == null) {
+                continue;
+            }
+
+            if (ParkourCubitLockManager.isLocked(player.getUniqueId())) {
+                continue;
+            }
+
+            CubitEntity activeCubitEntity = profile.getActiveCubitEntity();
+
+            Cubit activeCubit = activeCubitEntity.getCubit();
+
+            if (activeCubit == null) {
+                activeCubit = profile.getLastEquippedCubit();
+            }
+
+            if (activeCubit == null) {
+                continue;
+            }
+
+            if (!CubitEntityWorldRules.canSpawnCubitEntity(player.getWorld())) {
+                activeCubitEntity.DespawnCubit();
+                continue;
+            }
+
+            if (!activeCubitEntity.isActive()) {
+                activeCubitEntity.EquipCubit(plugin, player, activeCubit);
+                continue;
+            }
+
+            Wolf wolf = activeCubitEntity.getWolf();
+
+            if (wolf == null || wolf.isDead()) {
+                activeCubitEntity.EquipCubit(plugin, player, activeCubit);
+                continue;
+            }
+
+            boolean differentWorld = !wolf.getWorld().equals(player.getWorld());
+
+            boolean tooFar = false;
+
+            if (!differentWorld) {
+                tooFar = wolf.getLocation().distanceSquared(player.getLocation()) > 400.0D;
+            }
+
+            if (!differentWorld && !tooFar) {
+                wolf.setTarget(null);
+                wolf.setSitting(false);
+                continue;
+            }
+
+            if (!differentWorld) {
+                wolf.getWorld().spawnParticle(
+                        Particle.PORTAL,
+                        wolf.getLocation().add(0.0D, 0.8D, 0.0D),
+                        20,
+                        0.3D,
+                        0.4D,
+                        0.3D,
+                        0.1D
+                );
+            }
+
+            activeCubitEntity.teleportBehind(player);
+
+            if (activeCubitEntity.getVisualLocation() != null) {
+                player.getWorld().spawnParticle(
+                        Particle.PORTAL,
+                        activeCubitEntity.getVisualLocation(),
+                        20,
+                        0.3D,
+                        0.4D,
+                        0.3D,
+                        0.1D
+                );
+            }
+
+            CubitReactionManager.playTeleport(plugin, player, profile);
+
+            if (activeCubitEntity.getWolf() != null) {
+                activeCubitEntity.getWolf().setTarget(null);
+                activeCubitEntity.getWolf().setSitting(false);
             }
         }
     }
-
 }

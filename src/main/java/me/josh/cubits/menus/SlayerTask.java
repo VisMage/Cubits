@@ -78,21 +78,22 @@ public class SlayerTask {
 
 
         // Default Values
-        int min = 30;
-        int max = 50;
-        int tokens = 1;
+        int min = 20;
+        int max = 30;
+        int tokens = 3;
         EntityType mob = traits.getWeightedValue();
 
         // Set Values Based on Target
         if(mob == EntityType.ZOMBIE) {
             min = 40;
             max = 85;
+            tokens = 2;
         }
 
         if(mob == EntityType.SKELETON) {
             min = 30;
             max = 75;
-            tokens = 2;
+            tokens = 3;
         }
 
         if(mob == EntityType.SPIDER) {
@@ -108,33 +109,33 @@ public class SlayerTask {
         }
 
         if(mob == EntityType.WITHER_SKELETON) {
-            min = 20;
-            max = 40;
+            min = 15;
+            max = 30;
             tokens = 4;
         }
 
         if(mob == EntityType.ENDER_DRAGON) {
             min = 3;
             max = 8;
-            tokens = 10;
+            tokens = 15;
         }
 
         if(mob == EntityType.WITHER) {
             min = 3;
             max = 5;
-            tokens = 10;
+            tokens = 20;
         }
 
         if(mob == EntityType.WARDEN) {
             min = 3;
             max = 5;
-            tokens = 10;
+            tokens = 15;
         }
 
         if(mob == EntityType.ELDER_GUARDIAN) {
             min = 3;
             max = 5;
-            tokens = 10;
+            tokens = 30;
         }
 
         if(mob == EntityType.EVOKER) {
@@ -170,13 +171,19 @@ public class SlayerTask {
         if(mob == EntityType.ZOMBIE_VILLAGER) {
             min = 3;
             max = 4;
-            tokens = 4;
+            tokens = 6;
         }
 
         if(mob == EntityType.CAVE_SPIDER) {
             min = 21;
             max = 28;
             tokens = 4;
+        }
+
+        if(mob == EntityType.BOGGED) {
+            min = 7;
+            max = 12;
+            tokens = 6;
         }
 
 

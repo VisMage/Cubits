@@ -7,6 +7,7 @@ import me.josh.cubits.menus.shopkeepers.SetDailyShopStock;
 import me.josh.cubits.playerdata.MiniGameToken;
 import me.josh.cubits.playerdata.PlayerProfile;
 import me.josh.cubits.playerdata.PlayerVariables;
+import me.josh.cubits.quests.TaskRewardUtil;
 import me.josh.cubits.utils.SoundUtil;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
@@ -36,8 +37,8 @@ public class FishermanMenuListener implements Listener {
             // Open the correct shop menu (Add other slayer master later)
             if (v.getCustomName() != null && v.getCustomName().equalsIgnoreCase("Tugboat Jones")) {
                 FishermanMenu.openFishermanMenu(plugin, p);
-                SoundUtil.PlaySoundAll(Sound.ENTITY_VILLAGER_YES, 1, 1);
-                p.sendMessage(ChatColor.LIGHT_PURPLE + "Tugboat Jones: " + ChatColor.WHITE + "Aye, caught anything good matey?");
+                //SoundUtil.playToPlayer(p, Sound.ENTITY_VILLAGER_YES, 1, 1);
+                //p.sendMessage(ChatColor.LIGHT_PURPLE + "Tugboat Jones: " + ChatColor.WHITE + "Aye, caught anything good matey?");
                 e.setCancelled(true);
                 return;
             }
@@ -78,12 +79,12 @@ public class FishermanMenuListener implements Listener {
             return;
         } else if (e.getCurrentItem().getType().equals(Material.FISHING_ROD)) {
             if (playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT) == 0) {
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
                 FishingTask.getRandomEntry(plugin, p);
             }else if(playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_AMOUNT) >= playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT)){
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
-                int reward = playerProfile.getPlayerVariables().get(PlayerVariables.FISHING_QUEST_REWARD);
-                playerProfile.addMiniGameTokens(MiniGameToken.FISHING_TOKENS, reward);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_PLING, 1, 1);
+                int reward = playerProfile.getPlayerVariable(PlayerVariables.FISHING_QUEST_REWARD);
+                TaskRewardUtil.giveFishingTaskHandInReward(p, playerProfile, reward);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_REWARD, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_AMOUNT, 0);
                 playerProfile.setPlayerVariable(PlayerVariables.FISHING_QUEST_TARGET_AMOUNT, 0);
@@ -91,22 +92,22 @@ public class FishermanMenuListener implements Listener {
                 playerProfile.addPlayerVariables(PlayerVariables.FISHING_STREAK, 1);
                 FishingTask.getRandomEntry(plugin, p);
             }else{
-                SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASEDRUM, 1, 1);
+                SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             }
             FishermanMenu.openFishermanMenu(plugin, p);
         } else if (e.getCurrentItem().getType().equals(Material.GOLD_INGOT)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
             FishermanShop.OpenFishermanShop(plugin, p, "Fisherman Shop", SetDailyShopStock.fishing_store_Item1, SetDailyShopStock.fishing_store_Item2, SetDailyShopStock.fishing_store_Item3, playerProfile.getPlayerVariables().get(PlayerVariables.FAVOR_FISHERMAN));
         } else if (e.getCurrentItem().getType().equals(Material.MAP)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
 
         } else if (e.getCurrentItem().getType().equals(Material.PAPER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
         } else if (e.getCurrentItem().getType().equals(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BIT, 1, 1);
             FishingUpgradeShop.OpenFishingUpgradeStore(plugin, p);
         } else if (e.getCurrentItem().getType().equals(Material.BARRIER)) {
-            SoundUtil.PlaySoundAll(Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
+            SoundUtil.playToPlayer(p, Sound.BLOCK_NOTE_BLOCK_BASS, 1, 1);
             p.closeInventory();
         }
 

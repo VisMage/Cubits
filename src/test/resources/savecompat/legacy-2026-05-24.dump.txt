@@ -1,0 +1,732 @@
+SaveData {
+  globalCubitStatistic = GlobalCubitStatistics {
+    cubitsObtainedByCubitBase = map{
+      CubitBase(Axie) = 1
+      CubitBase(Crabby) = 1
+      CubitBase(Sheepy) = 1
+    }
+    firstPlayerByCubitBase = map{
+      CubitBase(Axie) = 00000000-0000-4000-8000-00000000a11c
+      CubitBase(Crabby) = 00000000-0000-4000-8000-000000000b0b
+      CubitBase(Sheepy) = 00000000-0000-4000-8000-00000000a11c
+    }
+  }
+  playerProfileManager = PlayerProfileManager {
+    playerProfiles = list[
+      PlayerProfile {
+        ach1 = false
+        ach1Stat = CubitStat.STAMINA
+        ach2 = false
+        ach2ItemBase = Item(WHEAT)
+        ach3 = false
+        ach3Mob = EntityType.SPIDER
+        ach4 = false
+        ach4Block = Material.COAL_ORE
+        ach4BlockAlt = Material.DEEPSLATE_COAL_ORE
+        ach5 = false
+        ach5Fish = Item(FISH_CARP)
+        achievementLast = false
+        achievementRewards = "100 Coins, 20 Sappleberries, 10 Fishy Crackers"
+        activateDoubleHaul = false
+        activateFishingFrenzy = false
+        cubitPlayerInventory = CubitPlayerInventory {
+          inventory = list[
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(HONEYBUN)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SAPPLEBERRY_PIE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BREAD)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(COBBLEROLL)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(LEMONADE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(STRAWBERRY_CAKE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(FRUIT_SALAD)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(CROISSANT)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SPICY_CURRY)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BURGER)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BURRITO)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(FRUIT_SANDWICH)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(RAMEN)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(DRAGON_FRUIT_PIE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(TUNA_SUSHI)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SUSHI_ROLL)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(LUCKY_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SHINY_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BOUNTIFUL_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(PROSPECTOR_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(ANGLER_POTION)
+            }
+            CubitItemStack {
+              amount = 42
+              itemBase = Item(BRAMBLE_FRUIT)
+            }
+          ]
+        }
+        cubits = list[
+          Cubit {
+            cubitBase = CubitBase(Sheepy)
+            description = "Fluffy little friend!"
+            grades = map{
+              CubitStat.DARK_MAGIC = 0
+              CubitStat.FLY = 1
+              CubitStat.LUCK = 7
+              CubitStat.MYSTIC = 3
+              CubitStat.POWER = 4
+              CubitStat.RUN = 1
+              CubitStat.STAMINA = 1
+              CubitStat.SWIM = 2
+            }
+            heldItem = Item(WHITE_PARTY_HAT)
+            name = "Woolly"
+            originalOwnerName = "Alice"
+            originalOwnerUUID = 00000000-0000-4000-8000-00000000a11c
+            rarity = 0
+            rebirth = 0
+            ribbons = map{
+              CubitRibbon.ANGLER = false
+              CubitRibbon.FRIENDSHIP = false
+              CubitRibbon.LEVEL = false
+              CubitRibbon.RIBBON4 = false
+              CubitRibbon.RIBBON5 = false
+            }
+            serialNumber = 7
+            shiny = 1
+            size = 1
+            starter = 0
+            stats = map{
+              CubitStat.DARK_MAGIC = 0
+              CubitStat.FLY = 0
+              CubitStat.LUCK = 0
+              CubitStat.MYSTIC = 0
+              CubitStat.POWER = 1234
+              CubitStat.RUN = 0
+              CubitStat.STAMINA = 0
+              CubitStat.SWIM = 0
+            }
+            trait = "---"
+            trait2 = "---"
+            trait3 = "---"
+            trait4 = "---"
+            trait5 = "---"
+            uuid = 79d32f65-fffb-470b-a9a3-8521dcea5c29
+          }
+          Cubit {
+            cubitBase = CubitBase(Axie)
+            description = "Kinda squishy!"
+            grades = map{
+              CubitStat.DARK_MAGIC = 2
+              CubitStat.FLY = 4
+              CubitStat.LUCK = 3
+              CubitStat.MYSTIC = 4
+              CubitStat.POWER = 4
+              CubitStat.RUN = 0
+              CubitStat.STAMINA = 0
+              CubitStat.SWIM = 1
+            }
+            heldItem = Item(NONE)
+            name = "Axie"
+            originalOwnerName = "Alice"
+            originalOwnerUUID = 00000000-0000-4000-8000-00000000a11c
+            rarity = 0
+            rebirth = 2
+            ribbons = map{
+              CubitRibbon.ANGLER = false
+              CubitRibbon.FRIENDSHIP = false
+              CubitRibbon.LEVEL = false
+              CubitRibbon.RIBBON4 = false
+              CubitRibbon.RIBBON5 = false
+            }
+            serialNumber = 0
+            shiny = 0
+            size = 1
+            starter = 0
+            stats = map{
+              CubitStat.DARK_MAGIC = 0
+              CubitStat.FLY = 0
+              CubitStat.LUCK = 0
+              CubitStat.MYSTIC = 0
+              CubitStat.POWER = 0
+              CubitStat.RUN = 0
+              CubitStat.STAMINA = 0
+              CubitStat.SWIM = 0
+            }
+            trait = "Speedy"
+            trait2 = "---"
+            trait3 = "---"
+            trait4 = "---"
+            trait5 = "---"
+            uuid = c33e98ba-56da-4a4d-9aee-5eced482a6f4
+          }
+        ]
+        equippedEnchantIdentifiers = list[
+          "SOME_ENCHANT"
+          null
+          null
+          null
+          null
+        ]
+        exp = 0
+        lastEquippedCubit = Cubit {
+          cubitBase = CubitBase(Sheepy)
+          description = "Fluffy little friend!"
+          grades = map{
+            CubitStat.DARK_MAGIC = 0
+            CubitStat.FLY = 1
+            CubitStat.LUCK = 7
+            CubitStat.MYSTIC = 3
+            CubitStat.POWER = 4
+            CubitStat.RUN = 1
+            CubitStat.STAMINA = 1
+            CubitStat.SWIM = 2
+          }
+          heldItem = Item(WHITE_PARTY_HAT)
+          name = "Woolly"
+          originalOwnerName = "Alice"
+          originalOwnerUUID = 00000000-0000-4000-8000-00000000a11c
+          rarity = 0
+          rebirth = 0
+          ribbons = map{
+            CubitRibbon.ANGLER = false
+            CubitRibbon.FRIENDSHIP = false
+            CubitRibbon.LEVEL = false
+            CubitRibbon.RIBBON4 = false
+            CubitRibbon.RIBBON5 = false
+          }
+          serialNumber = 7
+          shiny = 1
+          size = 1
+          starter = 0
+          stats = map{
+            CubitStat.DARK_MAGIC = 0
+            CubitStat.FLY = 0
+            CubitStat.LUCK = 0
+            CubitStat.MYSTIC = 0
+            CubitStat.POWER = 1234
+            CubitStat.RUN = 0
+            CubitStat.STAMINA = 0
+            CubitStat.SWIM = 0
+          }
+          trait = "---"
+          trait2 = "---"
+          trait3 = "---"
+          trait4 = "---"
+          trait5 = "---"
+          uuid = 79d32f65-fffb-470b-a9a3-8521dcea5c29
+        }
+        miniGameTokens = map{
+          MiniGameToken.BLACK_IRIS = 0
+          MiniGameToken.BLUE_IRIS = 0
+          MiniGameToken.COINS = 100
+          MiniGameToken.COMBAT = 0
+          MiniGameToken.ESSENCE = 0
+          MiniGameToken.FISHING = 0
+          MiniGameToken.FISHING_TOKENS = 0
+          MiniGameToken.FORAGING = 0
+          MiniGameToken.GEMS = 250
+          MiniGameToken.GRACEFUL = 0
+          MiniGameToken.GREEN_IRIS = 0
+          MiniGameToken.MYTHIC = 0
+          MiniGameToken.NOVA_IRIS = 0
+          MiniGameToken.NULL_IRIS = 0
+          MiniGameToken.RED_IRIS = 0
+          MiniGameToken.SLAYER_TOKENS = 0
+          MiniGameToken.SURVIVAL = 0
+          MiniGameToken.WHITE_IRIS = 0
+          MiniGameToken.YELLOW_IRIS = 0
+        }
+        npcDialogueFlags = set[
+          "met_guide"
+        ]
+        playerVariables = map{
+          PlayerVariables.ACHIEVEMENT_AMOUNT_1 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_2 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_3 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_4 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_5 = 0
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_1 = 1000
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_2 = 30
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_3 = 50
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_4 = 100
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_5 = 10
+          PlayerVariables.ACHIEVEMENT_TIER = 1
+          PlayerVariables.ANGLER_POTION = 0
+          PlayerVariables.BOUNTIFUL_POTION = 0
+          PlayerVariables.CHAOS_POTION = 0
+          PlayerVariables.CHEF_POTION = 0
+          PlayerVariables.CRUSADER_POTION = 0
+          PlayerVariables.ENCHANT_SLOTS = 0
+          PlayerVariables.EXPERIENCE_POTION = 0
+          PlayerVariables.FAVOR_BOBA = 0
+          PlayerVariables.FAVOR_CUSIOSITY_SHOP = 0
+          PlayerVariables.FAVOR_DAILY_FISHERMAN = 0
+          PlayerVariables.FAVOR_DESERT_TRADER = 0
+          PlayerVariables.FAVOR_FISHERMAN = 0
+          PlayerVariables.FAVOR_GENERALSHOP = 0
+          PlayerVariables.FAVOR_MUSHROOMMAN = 0
+          PlayerVariables.FAVOR_MUSHROOM_QUEST = 0
+          PlayerVariables.FAVOR_SELLSHOP = 0
+          PlayerVariables.FAVOR_SLAYER_SHOP = 0
+          PlayerVariables.FAVOR_TUNDRA_TRADER = 0
+          PlayerVariables.FAVOR_WANDERING_TRADER = 0
+          PlayerVariables.FISHING_QUESTS_COMPLETE = 0
+          PlayerVariables.FISHING_QUEST_AMOUNT = 0
+          PlayerVariables.FISHING_QUEST_ORIGINAL_AMOUNT = 0
+          PlayerVariables.FISHING_QUEST_REWARD = 0
+          PlayerVariables.FISHING_QUEST_SPECIES = 0
+          PlayerVariables.FISHING_QUEST_TARGET_AMOUNT = 0
+          PlayerVariables.FISHING_STREAK = 0
+          PlayerVariables.FISH_CAUGHT = 0
+          PlayerVariables.IF_STARTER = 0
+          PlayerVariables.LUCKY_POTION = 0
+          PlayerVariables.MIDUS_POTION = 0
+          PlayerVariables.MUSHROOMS_FOUND = 0
+          PlayerVariables.OBTAINED_CUBITS = 0
+          PlayerVariables.PROSPECTOR_POTION = 0
+          PlayerVariables.QUESTS_COMPLETED = 0
+          PlayerVariables.QUEST_AMOUNT_1 = 0
+          PlayerVariables.QUEST_AMOUNT_2 = 0
+          PlayerVariables.QUEST_AMOUNT_3 = 0
+          PlayerVariables.QUEST_ID_1 = 0
+          PlayerVariables.QUEST_ID_2 = 0
+          PlayerVariables.QUEST_ID_3 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_1 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_2 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_3 = 0
+          PlayerVariables.QUEST_TYPE_1 = 0
+          PlayerVariables.QUEST_TYPE_2 = 0
+          PlayerVariables.QUEST_TYPE_3 = 0
+          PlayerVariables.SHINY_CHARMS = 0
+          PlayerVariables.SHINY_POTION = 0
+          PlayerVariables.SLAYER_AMOUNT = 0
+          PlayerVariables.SLAYER_COMPLETED = 0
+          PlayerVariables.SLAYER_ORIGINAL_TARGET_AMOUNT = 0
+          PlayerVariables.SLAYER_POINTS_REWARD = 0
+          PlayerVariables.SLAYER_POTION = 0
+          PlayerVariables.SLAYER_STREAK = 5
+          PlayerVariables.SLAYER_TARGET_AMOUNT = 0
+          PlayerVariables.STAT_ADVENTURING = 0
+          PlayerVariables.STAT_ALCHEMY = 0
+          PlayerVariables.STAT_COOKING = 0
+          PlayerVariables.STAT_CRAFTING = 0
+          PlayerVariables.STAT_FARMING = 0
+          PlayerVariables.STAT_FISHING = 0
+          PlayerVariables.STAT_FORAGING = 0
+          PlayerVariables.STAT_MAGIC = 0
+          PlayerVariables.STAT_MINING = 0
+          PlayerVariables.STAT_SLAYER = 0
+          PlayerVariables.TREASURE_POTION = 0
+          PlayerVariables.TREASURE_TRACKER_COMPLETED = 0
+        }
+        profileVersion = 1
+        questFish = Item(FISH_CARP)
+        shinyCharms = list[
+          "charm_1"
+        ]
+        slayerMob = EntityType.ZOMBIE
+        squadAutoSetupDone = true
+        squadCubitUuids = list[
+          79d32f65-fffb-470b-a9a3-8521dcea5c29
+          null
+          null
+        ]
+        stats = map{
+          PlayerStat.ADVENTURING = 0
+          PlayerStat.AGILITY = 0
+          PlayerStat.ALCHEMY = 0
+          PlayerStat.COOKING = 0
+          PlayerStat.CRAFTING = 0
+          PlayerStat.FARMING = 0
+          PlayerStat.FISHING = 900
+          PlayerStat.FORAGING = 0
+          PlayerStat.MAGIC = 0
+          PlayerStat.MINING = 0
+          PlayerStat.SLAYER = 0
+        }
+        tradeReady = false
+        treasureTrackerStep = 0
+        upgrades = map{
+          PlayerUpgrades.FISHING_UPGRADE_DOUBLE_HAUL = false
+          PlayerUpgrades.FISHING_UPGRADE_DRESSED_SPINNER = false
+          PlayerUpgrades.FISHING_UPGRADE_FISHING_FRENZY = false
+          PlayerUpgrades.FISHING_UPGRADE_GEM_FINDER = false
+          PlayerUpgrades.FISHING_UPGRADE_PRESERVE_LURE = false
+          PlayerUpgrades.FISHING_UPGRADE_SCAVANGER = false
+          PlayerUpgrades.FISHING_UPGRADE_TITANIUM_LURE = false
+          PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE = false
+          PlayerUpgrades.SLAYER_UPGRADE_BOSSRUSH = false
+          PlayerUpgrades.SLAYER_UPGRADE_DRAGON = false
+          PlayerUpgrades.SLAYER_UPGRADE_ELDERGUARDIAN = false
+          PlayerUpgrades.SLAYER_UPGRADE_POINTBOOST = false
+          PlayerUpgrades.SLAYER_UPGRADE_SPIDER_SQUASHER = false
+          PlayerUpgrades.SLAYER_UPGRADE_WARDEN = false
+          PlayerUpgrades.SLAYER_UPGRADE_WITHER = false
+        }
+        username = "Alice"
+        uuid = 00000000-0000-4000-8000-00000000a11c
+      }
+      PlayerProfile {
+        ach1 = false
+        ach1Stat = CubitStat.STAMINA
+        ach2 = false
+        ach2ItemBase = Item(WHEAT)
+        ach3 = false
+        ach3Mob = EntityType.SPIDER
+        ach4 = false
+        ach4Block = Material.COAL_ORE
+        ach4BlockAlt = Material.DEEPSLATE_COAL_ORE
+        ach5 = false
+        ach5Fish = Item(FISH_CARP)
+        achievementLast = false
+        achievementRewards = "100 Coins, 20 Sappleberries, 10 Fishy Crackers"
+        activateDoubleHaul = false
+        activateFishingFrenzy = false
+        cubitPlayerInventory = CubitPlayerInventory {
+          inventory = list[
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(HONEYBUN)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SAPPLEBERRY_PIE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BREAD)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(COBBLEROLL)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(LEMONADE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(STRAWBERRY_CAKE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(FRUIT_SALAD)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(CROISSANT)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SPICY_CURRY)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BURGER)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BURRITO)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(FRUIT_SANDWICH)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(RAMEN)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(DRAGON_FRUIT_PIE)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(TUNA_SUSHI)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SUSHI_ROLL)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(LUCKY_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(SHINY_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(BOUNTIFUL_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(PROSPECTOR_POTION)
+            }
+            CubitItemStack {
+              amount = 1
+              itemBase = Item(ANGLER_POTION)
+            }
+          ]
+        }
+        cubits = list[
+          Cubit {
+            cubitBase = CubitBase(Crabby)
+            description = "Scuttle-scuttle!"
+            grades = map{
+              CubitStat.DARK_MAGIC = 0
+              CubitStat.FLY = 2
+              CubitStat.LUCK = 2
+              CubitStat.MYSTIC = 1
+              CubitStat.POWER = 3
+              CubitStat.RUN = 4
+              CubitStat.STAMINA = 2
+              CubitStat.SWIM = 1
+            }
+            heldItem = Item(NONE)
+            name = "Crabby"
+            originalOwnerName = "Bob"
+            originalOwnerUUID = 00000000-0000-4000-8000-000000000b0b
+            rarity = 0
+            rebirth = 0
+            ribbons = map{
+              CubitRibbon.ANGLER = false
+              CubitRibbon.FRIENDSHIP = false
+              CubitRibbon.LEVEL = false
+              CubitRibbon.RIBBON4 = false
+              CubitRibbon.RIBBON5 = false
+            }
+            serialNumber = 0
+            shiny = 0
+            size = 1
+            starter = 0
+            stats = map{
+              CubitStat.DARK_MAGIC = 0
+              CubitStat.FLY = 0
+              CubitStat.LUCK = 0
+              CubitStat.MYSTIC = 0
+              CubitStat.POWER = 0
+              CubitStat.RUN = 0
+              CubitStat.STAMINA = 0
+              CubitStat.SWIM = 0
+            }
+            trait = "---"
+            trait2 = "---"
+            trait3 = "---"
+            trait4 = "---"
+            trait5 = "---"
+            uuid = 903325dc-bfc6-4328-b7ff-a2de0540410e
+          }
+        ]
+        equippedEnchantIdentifiers = list[
+          null
+          null
+          null
+          null
+          null
+        ]
+        exp = 0
+        miniGameTokens = map{
+          MiniGameToken.BLACK_IRIS = 0
+          MiniGameToken.BLUE_IRIS = 0
+          MiniGameToken.COINS = 100
+          MiniGameToken.COMBAT = 0
+          MiniGameToken.ESSENCE = 0
+          MiniGameToken.FISHING = 0
+          MiniGameToken.FISHING_TOKENS = 0
+          MiniGameToken.FORAGING = 0
+          MiniGameToken.GEMS = 0
+          MiniGameToken.GRACEFUL = 0
+          MiniGameToken.GREEN_IRIS = 0
+          MiniGameToken.MYTHIC = 0
+          MiniGameToken.NOVA_IRIS = 0
+          MiniGameToken.NULL_IRIS = 0
+          MiniGameToken.RED_IRIS = 0
+          MiniGameToken.SLAYER_TOKENS = 0
+          MiniGameToken.SURVIVAL = 0
+          MiniGameToken.WHITE_IRIS = 0
+          MiniGameToken.YELLOW_IRIS = 0
+        }
+        playerVariables = map{
+          PlayerVariables.ACHIEVEMENT_AMOUNT_1 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_2 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_3 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_4 = 0
+          PlayerVariables.ACHIEVEMENT_AMOUNT_5 = 0
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_1 = 1000
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_2 = 30
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_3 = 50
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_4 = 100
+          PlayerVariables.ACHIEVEMENT_TARGET_AMOUNT_5 = 10
+          PlayerVariables.ACHIEVEMENT_TIER = 1
+          PlayerVariables.ANGLER_POTION = 0
+          PlayerVariables.BOUNTIFUL_POTION = 0
+          PlayerVariables.CHAOS_POTION = 0
+          PlayerVariables.CHEF_POTION = 0
+          PlayerVariables.CRUSADER_POTION = 0
+          PlayerVariables.ENCHANT_SLOTS = 0
+          PlayerVariables.EXPERIENCE_POTION = 0
+          PlayerVariables.FAVOR_BOBA = 0
+          PlayerVariables.FAVOR_CUSIOSITY_SHOP = 0
+          PlayerVariables.FAVOR_DAILY_FISHERMAN = 0
+          PlayerVariables.FAVOR_DESERT_TRADER = 0
+          PlayerVariables.FAVOR_FISHERMAN = 0
+          PlayerVariables.FAVOR_GENERALSHOP = 0
+          PlayerVariables.FAVOR_MUSHROOMMAN = 0
+          PlayerVariables.FAVOR_MUSHROOM_QUEST = 0
+          PlayerVariables.FAVOR_SELLSHOP = 0
+          PlayerVariables.FAVOR_SLAYER_SHOP = 0
+          PlayerVariables.FAVOR_TUNDRA_TRADER = 0
+          PlayerVariables.FAVOR_WANDERING_TRADER = 0
+          PlayerVariables.FISHING_QUESTS_COMPLETE = 0
+          PlayerVariables.FISHING_QUEST_AMOUNT = 0
+          PlayerVariables.FISHING_QUEST_ORIGINAL_AMOUNT = 0
+          PlayerVariables.FISHING_QUEST_REWARD = 0
+          PlayerVariables.FISHING_QUEST_SPECIES = 0
+          PlayerVariables.FISHING_QUEST_TARGET_AMOUNT = 0
+          PlayerVariables.FISHING_STREAK = 0
+          PlayerVariables.FISH_CAUGHT = 0
+          PlayerVariables.IF_STARTER = 0
+          PlayerVariables.LUCKY_POTION = 0
+          PlayerVariables.MIDUS_POTION = 0
+          PlayerVariables.MUSHROOMS_FOUND = 0
+          PlayerVariables.OBTAINED_CUBITS = 0
+          PlayerVariables.PROSPECTOR_POTION = 0
+          PlayerVariables.QUESTS_COMPLETED = 0
+          PlayerVariables.QUEST_AMOUNT_1 = 0
+          PlayerVariables.QUEST_AMOUNT_2 = 0
+          PlayerVariables.QUEST_AMOUNT_3 = 0
+          PlayerVariables.QUEST_ID_1 = 0
+          PlayerVariables.QUEST_ID_2 = 0
+          PlayerVariables.QUEST_ID_3 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_1 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_2 = 0
+          PlayerVariables.QUEST_TARGET_AMOUNT_3 = 0
+          PlayerVariables.QUEST_TYPE_1 = 0
+          PlayerVariables.QUEST_TYPE_2 = 0
+          PlayerVariables.QUEST_TYPE_3 = 0
+          PlayerVariables.SHINY_CHARMS = 0
+          PlayerVariables.SHINY_POTION = 0
+          PlayerVariables.SLAYER_AMOUNT = 0
+          PlayerVariables.SLAYER_COMPLETED = 0
+          PlayerVariables.SLAYER_ORIGINAL_TARGET_AMOUNT = 0
+          PlayerVariables.SLAYER_POINTS_REWARD = 0
+          PlayerVariables.SLAYER_POTION = 0
+          PlayerVariables.SLAYER_STREAK = 0
+          PlayerVariables.SLAYER_TARGET_AMOUNT = 0
+          PlayerVariables.STAT_ADVENTURING = 0
+          PlayerVariables.STAT_ALCHEMY = 0
+          PlayerVariables.STAT_COOKING = 0
+          PlayerVariables.STAT_CRAFTING = 0
+          PlayerVariables.STAT_FARMING = 0
+          PlayerVariables.STAT_FISHING = 0
+          PlayerVariables.STAT_FORAGING = 0
+          PlayerVariables.STAT_MAGIC = 0
+          PlayerVariables.STAT_MINING = 0
+          PlayerVariables.STAT_SLAYER = 0
+          PlayerVariables.TREASURE_POTION = 0
+          PlayerVariables.TREASURE_TRACKER_COMPLETED = 0
+        }
+        profileVersion = 1
+        squadAutoSetupDone = true
+        squadCubitUuids = list[
+          903325dc-bfc6-4328-b7ff-a2de0540410e
+          null
+          null
+        ]
+        stats = map{
+          PlayerStat.ADVENTURING = 0
+          PlayerStat.AGILITY = 0
+          PlayerStat.ALCHEMY = 0
+          PlayerStat.COOKING = 0
+          PlayerStat.CRAFTING = 0
+          PlayerStat.FARMING = 0
+          PlayerStat.FISHING = 0
+          PlayerStat.FORAGING = 0
+          PlayerStat.MAGIC = 0
+          PlayerStat.MINING = 0
+          PlayerStat.SLAYER = 0
+        }
+        tradeReady = false
+        treasureTrackerStep = 0
+        upgrades = map{
+          PlayerUpgrades.FISHING_UPGRADE_DOUBLE_HAUL = false
+          PlayerUpgrades.FISHING_UPGRADE_DRESSED_SPINNER = false
+          PlayerUpgrades.FISHING_UPGRADE_FISHING_FRENZY = false
+          PlayerUpgrades.FISHING_UPGRADE_GEM_FINDER = false
+          PlayerUpgrades.FISHING_UPGRADE_PRESERVE_LURE = false
+          PlayerUpgrades.FISHING_UPGRADE_SCAVANGER = false
+          PlayerUpgrades.FISHING_UPGRADE_TITANIUM_LURE = false
+          PlayerUpgrades.FISHING_UPGRADE_TREASURE_LURE = false
+          PlayerUpgrades.SLAYER_UPGRADE_BOSSRUSH = false
+          PlayerUpgrades.SLAYER_UPGRADE_DRAGON = false
+          PlayerUpgrades.SLAYER_UPGRADE_ELDERGUARDIAN = false
+          PlayerUpgrades.SLAYER_UPGRADE_POINTBOOST = false
+          PlayerUpgrades.SLAYER_UPGRADE_SPIDER_SQUASHER = false
+          PlayerUpgrades.SLAYER_UPGRADE_WARDEN = false
+          PlayerUpgrades.SLAYER_UPGRADE_WITHER = false
+        }
+        username = "Bob"
+        uuid = 00000000-0000-4000-8000-000000000b0b
+      }
+    ]
+  }
+}

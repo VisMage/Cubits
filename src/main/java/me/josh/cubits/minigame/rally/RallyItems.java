@@ -53,6 +53,10 @@ public final class RallyItems {
             return material;
         }
 
+        public String getDescription() {
+            return description;
+        }
+
         public double weight(double luckMultiplier) {
             return rare ? weight * luckMultiplier : weight;
         }

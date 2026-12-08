@@ -358,7 +358,7 @@ public final class MinigameProtectionListener implements Listener {
         }
 
         switch (event.getCause()) {
-            case ENDER_PEARL, CHORUS_FRUIT, SPECTATE, END_GATEWAY, NETHER_PORTAL, END_PORTAL, CONSUMABLE_EFFECT -> {
+            case ENDER_PEARL, SPECTATE, END_GATEWAY, NETHER_PORTAL, END_PORTAL, CONSUMABLE_EFFECT -> {
                 event.setCancelled(true);
                 return;
             }

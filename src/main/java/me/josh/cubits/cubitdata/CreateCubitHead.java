@@ -75,6 +75,7 @@ public class CreateCubitHead {
         List<String> lore = new ArrayList<>();
 
         lore.add(ChatColor.LIGHT_PURPLE + cubit.getCubitBase().getDescription());
+        lore.add(ChatColor.AQUA + "Ability: " + ChatColor.WHITE + cubit.getCubitBase().getAbility());
         lore.add("");
         lore.add(ChatColor.GOLD + "Stats:");
 

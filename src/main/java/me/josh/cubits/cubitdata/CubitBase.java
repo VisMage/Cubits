@@ -729,6 +729,13 @@ public class CubitBase {
     }
 
     public String getAbility() {
+        if (ability == null || ability.isBlank() || ability.equals("---")) {
+            // Species without hand-written ability text use their Cubit Rally ability.
+            me.josh.cubits.minigame.rally.ability.RallyAbility rallyAbility =
+                    me.josh.cubits.minigame.rally.ability.RallyAbility.of(this);
+            return rallyAbility.getDisplayName() + ": " + rallyAbility.getDescription();
+        }
+
         return ability;
     }
 

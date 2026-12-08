@@ -158,7 +158,15 @@ public final class RallySession {
     }
 
     private void prepare(Player player, RallyRacer racer, Location start) {
-        teleport(player, start);
+        if (player.isDead()) {
+            throw new IllegalStateException(player.getName() + " is dead.");
+        }
+
+        player.leaveVehicle();
+
+        if (start == null || !teleport(player, start)) {
+            throw new IllegalStateException("Could not teleport " + player.getName() + " to the start.");
+        }
 
         player.closeInventory();
         player.getInventory().clear();
@@ -1157,11 +1165,11 @@ public final class RallySession {
         return ownTeleports.contains(uuid);
     }
 
-    void teleport(Player player, Location location) {
+    boolean teleport(Player player, Location location) {
         ownTeleports.add(player.getUniqueId());
 
         try {
-            player.teleport(location);
+            return player.teleport(location);
         } finally {
             ownTeleports.remove(player.getUniqueId());
         }

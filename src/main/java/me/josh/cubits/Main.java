@@ -1,5 +1,7 @@
 package me.josh.cubits;
 
+import me.josh.cubits.minigame.rally.RallyManager;
+
 import me.josh.cubits.commands.CommandManager;
 import me.josh.cubits.cubitdata.CubitDatabase;
 import me.josh.cubits.cubitdata.GlobalCubitStatistics;
@@ -30,6 +32,7 @@ public class Main extends JavaPlugin {
     public int achievementRankMax = 6;
     public int shinyCharmTotal = 50;
     private TreasureTrackingManager treasureTrackingManager;
+    private RallyManager rallyManager;
 
     @Override
     public void onEnable() {
@@ -60,6 +63,15 @@ public class Main extends JavaPlugin {
         cbCommand.setExecutor(commandManager);
         cbCommand.setTabCompleter(commandManager);
 
+        // Cubit Rally (race minigame). Also restores anyone left mid-race by a crash or reload.
+        try {
+            rallyManager = new RallyManager(this);
+            rallyManager.enable();
+        } catch (Exception e) {
+            getLogger().log(java.util.logging.Level.SEVERE, "Cubit Rally failed to start; races are disabled.", e);
+            rallyManager = null;
+        }
+
         System.out.println("================================");
         System.out.println("Cubits has been Enabled");
         System.out.println("================================");
@@ -67,6 +79,12 @@ public class Main extends JavaPlugin {
 
     @Override
     public void onDisable() {
+
+        // End races first so every racer is restored before Cubits saves and unequips.
+        if (rallyManager != null) {
+            rallyManager.disable();
+            rallyManager = null;
+        }
 
         if (gameManager != null && gameManager.getPlayerProfileManager() != null) {
             gameManager.getPlayerProfileManager().unequipCubitsOnDisable();

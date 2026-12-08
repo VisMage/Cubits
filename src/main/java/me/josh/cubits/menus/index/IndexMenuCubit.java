@@ -104,7 +104,7 @@ public class IndexMenuCubit {
             //lore.add(current.getName());
             lore.add(current.getDescription());
             lore.add(current.getObtain());
-            //lore.add(current.getAbility());
+            lore.add("Ability: " + current.getAbility());
 
             UUID firstUuid = plugin.getGlobalCubitStatistics().getFirstPlayerByCubitBase().get(current);
 

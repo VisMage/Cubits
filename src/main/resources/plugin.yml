@@ -19,3 +19,6 @@ permissions:
   cubits.debug:
     description: Allows use of Cubits debug commands.
     default: op
+  cubits.minigame.build:
+    description: Lets builders edit a race track while a race is running on it.
+    default: op

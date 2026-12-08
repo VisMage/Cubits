@@ -93,6 +93,9 @@ public class CommandManager implements CommandExecutor, TabCompleter {
         SubCommand enchantCommand = new EnchantCommand();
         subCommandByName.put(enchantCommand.getName().toLowerCase(), enchantCommand);
 
+        SubCommand raceCommand = new me.josh.cubits.minigame.rally.RaceCommand();
+        subCommandByName.put(raceCommand.getName().toLowerCase(), raceCommand);
+
         helpCommand.init(subCommandByName);
     }
 

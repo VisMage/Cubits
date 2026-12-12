@@ -124,7 +124,7 @@ public final class CubitEntityPositioning {
         return fallback;
     }
 
-    private static boolean isStandable(Location feet) {
+    static boolean isStandable(Location feet) {
         World world = feet.getWorld();
 
         if (world == null) {

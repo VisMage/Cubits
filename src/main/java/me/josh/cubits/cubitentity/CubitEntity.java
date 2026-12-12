@@ -105,7 +105,7 @@ public class CubitEntity {
 
     /**
      * Swap all vanilla wolf behaviour (follow-owner with its "teleport next to owner",
-     * wandering, begging, attacking) for CubitFollowGoal, which stays behind the player.
+     * wandering, begging, attacking) for CubitFollowGoal, which loosely wanders near the player.
      */
     private void installFollowAi(Main plugin, Player player) {
         if (wolf == null) {
@@ -175,6 +175,12 @@ public class CubitEntity {
     public void setClickableFor(Main plugin, Player player, boolean clickable) {
         if (interaction == null || interaction.isDead() || player == null) {
             return;
+        }
+
+        boolean visible = player.canSee(interaction);
+
+        if (clickable == visible) {
+            return; // already right, don't resend entity packets
         }
 
         if (clickable) {

@@ -119,7 +119,7 @@ public class CubitBuildListener implements Listener {
 
         if (cubitEntity != null) {
             // While building, the Cubit's click box is hidden so it can't catch your clicks.
-            cubitEntity.setClickableFor(plugin, player, false);
+            cubitEntity.setClickableFor(plugin, player, CubitBuildPause.isClickable(player));
         }
     }
 

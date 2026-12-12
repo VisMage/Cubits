@@ -60,6 +60,7 @@ public class Animator {
 
             animateArmorStand(armorStand, wolf, bobOffset);
             cubitEntity.moveInteractionToArmorStand(armorStand.getLocation());
+            cubitEntity.setClickableFor(plugin, player, CubitBuildPause.isClickable(player));
             spawnAmbientParticles(player, cubitEntity, cubit);
             keepWolfPassive(wolf);
         }

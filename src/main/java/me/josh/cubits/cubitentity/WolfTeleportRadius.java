@@ -76,7 +76,7 @@ public class WolfTeleportRadius extends BukkitRunnable {
             if (!differentWorld && !tooFar) {
                 wolf.setTarget(null);
                 wolf.setSitting(false);
-                activeCubitEntity.setClickableFor(plugin, player, !CubitBuildPause.isPaused(player.getUniqueId()));
+                activeCubitEntity.setClickableFor(plugin, player, CubitBuildPause.isClickable(player));
                 continue;
             }
 
